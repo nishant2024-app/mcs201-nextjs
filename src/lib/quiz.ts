@@ -1,6 +1,7 @@
 import type { Question, QuizMode } from "@/types/quiz";
 
 export const OPTION_LABELS = ["A", "B", "C", "D"] as const;
+export const SEEN_STORAGE_KEY = "mcs201_seen_ids_v1";
 
 export interface WrongAnswer {
   question: Question;
@@ -28,8 +29,9 @@ export function selectQuestions(
   all: readonly Question[],
   mode: QuizMode,
   unitParam: string,
-  excludeIds?: ReadonlySet<number>
-): { questions: Question[]; poolReset: boolean } {
+  excludeIds?: ReadonlySet<number>,
+  requestedCount?: number
+): { questions: Question[]; poolReset: boolean; poolTotal: number; unseenBefore: number } {
   let pool: readonly Question[] = all;
 
   if (unitParam !== "all") {
@@ -48,30 +50,38 @@ export function selectQuestions(
     ? pool.filter((q) => !excludeIds.has(q.id))
     : pool;
 
+  const unseenBefore = candidates.length;
   if (candidates.length === 0) {
     candidates = pool;
     poolReset = true;
   }
 
   const shuffled = shuffleQuestions(candidates);
-  const limit =
-    mode === "marathon" || unitParam !== "all"
-      ? shuffled.length
-      : Math.min(50, shuffled.length);
+  const targetCount =
+    requestedCount && requestedCount > 0
+      ? requestedCount
+      : mode === "marathon" || unitParam !== "all"
+        ? shuffled.length
+        : 50;
 
-  return { questions: shuffled.slice(0, limit), poolReset };
+  return {
+    questions: shuffled.slice(0, Math.min(targetCount, shuffled.length)),
+    poolReset,
+    poolTotal: pool.length,
+    unseenBefore,
+  };
 }
 
-export function getModeLabel(mode: QuizMode, unit: string): string {
-  if (unit !== "all") return `Unit ${unit} Practice`;
+export function getModeLabel(mode: QuizMode, unit: string, count: number): string {
+  if (unit !== "all") return `Unit ${unit} (${count} Qs)`;
   switch (mode) {
     case "test50":
-      return "50-Mark Exam Test";
+      return `Random Test (${count} Qs)`;
     case "c50":
-      return "C Programming (50 Marks)";
+      return `C Programming (${count} Qs)`;
     case "py50":
-      return "Python Programming (50 Marks)";
+      return `Python (${count} Qs)`;
     case "marathon":
-      return "Full Syllabus Marathon";
+      return `Marathon (${count} Qs)`;
   }
 }

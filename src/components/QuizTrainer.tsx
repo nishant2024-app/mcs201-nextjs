@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { HomeView } from "@/components/HomeView";
 import {
   PwaRegistrar,
@@ -10,6 +10,7 @@ import { QuizView } from "@/components/QuizView";
 import { SummaryView } from "@/components/SummaryView";
 import {
   getModeLabel,
+  SEEN_STORAGE_KEY,
   type UnitStatsMap,
   type WrongAnswer,
 } from "@/lib/quiz";
@@ -23,15 +24,67 @@ interface QuizTrainerProps {
 
 type Screen = "home" | "quiz" | "summary";
 
+const EMPTY_SEEN: number[] = [];
+let cachedRaw: string | null = null;
+let cachedParsed: number[] = EMPTY_SEEN;
+const listeners = new Set<() => void>();
+
+function subscribeSeen(cb: () => void): () => void {
+  listeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SEEN_STORAGE_KEY) cb();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSeenSnapshot(): number[] {
+  try {
+    const raw = window.localStorage.getItem(SEEN_STORAGE_KEY);
+    if (raw === cachedRaw) return cachedParsed;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedParsed = EMPTY_SEEN;
+      return cachedParsed;
+    }
+    const parsed = JSON.parse(raw);
+    cachedParsed = Array.isArray(parsed)
+      ? parsed.filter((n) => typeof n === "number")
+      : EMPTY_SEEN;
+    return cachedParsed;
+  } catch {
+    return EMPTY_SEEN;
+  }
+}
+
+function getServerSeenSnapshot(): number[] {
+  return EMPTY_SEEN;
+}
+
+function writeSeenToStorage(ids: readonly number[]): void {
+  try {
+    const raw = JSON.stringify(ids);
+    cachedRaw = raw;
+    cachedParsed = ids.slice();
+    window.localStorage.setItem(SEEN_STORAGE_KEY, raw);
+    listeners.forEach((cb) => cb());
+  } catch {
+    // Ignore storage quota / private-mode errors.
+  }
+}
+
 export default function QuizTrainer({
   totalInBank,
   unitsMeta,
   initialQuestions,
 }: QuizTrainerProps) {
-  // Pure in-memory state — zero persistence (no localStorage, sessionStorage, or cookies).
   const [screen, setScreen] = useState<Screen>("home");
   const [mode, setMode] = useState<QuizMode>("test50");
   const [unit, setUnit] = useState<string>("all");
+  const [questionCount, setQuestionCount] = useState<number>(50);
   const [deck, setDeck] = useState<Question[]>(initialQuestions);
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
@@ -48,13 +101,35 @@ export default function QuizTrainer({
   const [dark, setDark] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [installEvt, setInstallEvt] = useState<BeforeInstallPromptEvent | null>(null);
-  const seenIdsRef = React.useRef<Set<number>>(new Set());
+
+  const seenIds = useSyncExternalStore(
+    subscribeSeen,
+    getSeenSnapshot,
+    getServerSeenSnapshot
+  );
 
   useEffect(() => {
     if (screen !== "quiz") return;
     const timer = setInterval(() => setElapsed((t) => t + 1), 1000);
     return () => clearInterval(timer);
   }, [screen]);
+
+  const markQuestionSeen = useCallback((qId: number) => {
+    const prev = getSeenSnapshot();
+    if (prev.includes(qId)) return;
+    writeSeenToStorage([...prev, qId]);
+  }, []);
+
+  const handleResetSeen = useCallback(() => {
+    try {
+      cachedRaw = null;
+      cachedParsed = EMPTY_SEEN;
+      window.localStorage.removeItem(SEEN_STORAGE_KEY);
+      listeners.forEach((cb) => cb());
+    } catch {
+      // Ignore storage errors.
+    }
+  }, []);
 
   const handleInstall = useCallback(async () => {
     if (!installEvt) return;
@@ -63,49 +138,55 @@ export default function QuizTrainer({
     setInstallEvt(null);
   }, [installEvt]);
 
-  const startSession = useCallback(async (nextMode: QuizMode, nextUnit: string) => {
-    setMode(nextMode);
-    setUnit(nextUnit);
-    setLoading(true);
-    setScreen("quiz");
-    try {
-      const res = await fetch("/api/questions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify({
-          mode: nextMode,
-          unit: nextUnit,
-          excludeIds: Array.from(seenIdsRef.current),
-        }),
-      });
-      const data = (await res.json()) as {
-        questions: Question[];
-        poolReset?: boolean;
-      };
-      if (data.poolReset) {
-        seenIdsRef.current.clear();
+  const startSession = useCallback(
+    async (nextMode: QuizMode, nextUnit: string, countOverride?: number) => {
+      const targetCount = countOverride ?? questionCount;
+      setMode(nextMode);
+      setUnit(nextUnit);
+      setLoading(true);
+      setScreen("quiz");
+      try {
+        const currentSeen = getSeenSnapshot();
+        const res = await fetch("/api/questions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            mode: nextMode,
+            unit: nextUnit,
+            count: targetCount,
+            excludeIds: currentSeen,
+          }),
+        });
+        const data = (await res.json()) as {
+          questions: Question[];
+          poolReset?: boolean;
+        };
+        if (data.poolReset && nextUnit === "all" && nextMode !== "c50" && nextMode !== "py50") {
+          handleResetSeen();
+        }
+        if (data.questions[0]) {
+          markQuestionSeen(data.questions[0].id);
+        }
+        setDeck(data.questions);
+        setIdx(0);
+        setScore(0);
+        setAnswered(0);
+        setStreak(0);
+        setChosenIdx(null);
+        setEliminated([]);
+        setLifelinesLeft(Math.max(1, Math.min(10, Math.ceil(data.questions.length / 15))));
+        setHintOpen(false);
+        setHistory([]);
+        setWrong([]);
+        setByUnit({});
+        setElapsed(0);
+      } finally {
+        setLoading(false);
       }
-      for (const q of data.questions) {
-        seenIdsRef.current.add(q.id);
-      }
-      setDeck(data.questions);
-      setIdx(0);
-      setScore(0);
-      setAnswered(0);
-      setStreak(0);
-      setChosenIdx(null);
-      setEliminated([]);
-      setLifelinesLeft(nextMode === "marathon" ? 10 : 3);
-      setHintOpen(false);
-      setHistory([]);
-      setWrong([]);
-      setByUnit({});
-      setElapsed(0);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [questionCount, handleResetSeen, markQuestionSeen]
+  );
 
   const current = deck[idx];
   const locked = chosenIdx !== null;
@@ -113,6 +194,7 @@ export default function QuizTrainer({
   const selectOption = useCallback(
     (optIdx: number) => {
       if (locked || !current || screen !== "quiz" || eliminated.includes(optIdx)) return;
+      markQuestionSeen(current.id);
       setChosenIdx(optIdx);
       setAnswered((a) => a + 1);
 
@@ -137,7 +219,7 @@ export default function QuizTrainer({
         setWrong((w) => [...w, { question: current, chosenIdx: optIdx }]);
       }
     },
-    [locked, current, screen, eliminated]
+    [locked, current, screen, eliminated, markQuestionSeen]
   );
 
   const useFiftyFifty = useCallback(() => {
@@ -156,12 +238,16 @@ export default function QuizTrainer({
     if (idx + 1 >= deck.length) {
       setScreen("summary");
     } else {
-      setIdx((i) => i + 1);
+      const nextIdx = idx + 1;
+      if (deck[nextIdx]) {
+        markQuestionSeen(deck[nextIdx].id);
+      }
+      setIdx(nextIdx);
       setChosenIdx(null);
       setEliminated([]);
       setHintOpen(false);
     }
-  }, [locked, idx, deck.length]);
+  }, [locked, idx, deck, markQuestionSeen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -196,9 +282,13 @@ export default function QuizTrainer({
         {screen === "home" && (
           <HomeView
             totalInBank={totalInBank}
+            seenCount={seenIds.length}
+            questionCount={questionCount}
             unitsMeta={unitsMeta}
             dark={dark}
             canInstall={installEvt !== null}
+            onChangeCount={setQuestionCount}
+            onResetSeen={handleResetSeen}
             onInstall={handleInstall}
             onToggleDark={() => setDark((d) => !d)}
             onStart={startSession}
@@ -207,7 +297,7 @@ export default function QuizTrainer({
 
         {screen === "quiz" && (
           <QuizView
-            modeLabel={getModeLabel(mode, unit)}
+            modeLabel={getModeLabel(mode, unit, deck.length)}
             current={current}
             idx={idx}
             total={deck.length}

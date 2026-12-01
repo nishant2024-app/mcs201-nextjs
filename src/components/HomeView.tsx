@@ -20,29 +20,41 @@ const UNIT_TITLES: Record<number, string> = {
   16: "Data Access & SQL",
 };
 
+const PRESET_COUNTS = [10, 20, 30, 50, 100] as const;
+
 interface HomeViewProps {
   totalInBank: number;
+  seenCount: number;
+  questionCount: number;
   unitsMeta: UnitMeta[];
   dark: boolean;
   canInstall: boolean;
+  onChangeCount: (count: number) => void;
+  onResetSeen: () => void;
   onInstall: () => void;
   onToggleDark: () => void;
-  onStart: (mode: QuizMode, unit: string) => void;
+  onStart: (mode: QuizMode, unit: string, countOverride?: number) => void;
 }
 
 export function HomeView({
   totalInBank,
+  seenCount,
+  questionCount,
   unitsMeta,
   dark,
   canInstall,
+  onChangeCount,
+  onResetSeen,
   onInstall,
   onToggleDark,
   onStart,
 }: HomeViewProps) {
+  const unseenCount = Math.max(0, totalInBank - seenCount);
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-10">
       {/* Top Utility Bar */}
-      <header className="mb-6 flex items-center justify-between gap-2">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-xs font-extrabold tracking-tight text-white shadow-sm">
             201
@@ -50,12 +62,22 @@ export function HomeView({
           <div>
             <div className="text-sm font-bold tracking-tight">MCS-201 Trainer</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              {totalInBank.toLocaleString()} MCQs &bull; Installable PWA &bull; Zero Progress Saved
+              {unseenCount.toLocaleString()} / {totalInBank.toLocaleString()} unseen &bull; No-repeat
+              PWA
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {seenCount > 0 && (
+            <button
+              type="button"
+              onClick={onResetSeen}
+              className="cursor-pointer rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+            >
+              Reset Seen ({seenCount})
+            </button>
+          )}
           {canInstall && (
             <button
               type="button"
@@ -83,12 +105,11 @@ export function HomeView({
               IGNOU MCA / PGDCA &bull; C &amp; Python
             </p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              50-Mark Exam Practice
+              Custom Exam Practice
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-indigo-100">
-              Every question counts—no skipping! Use <strong>50:50 Lifelines</strong> or{" "}
-              <strong>Concept Hints</strong> when stuck, build your{" "}
-              <strong>Combo Streak</strong>, and master all 16 units in 3–5 hours.
+              Choose how many questions you want to take. Seen questions are saved in{" "}
+              <strong>localStorage</strong> so they never repeat until you reset.
             </p>
           </div>
 
@@ -97,23 +118,55 @@ export function HomeView({
             onClick={() => onStart("test50", "all")}
             className="shrink-0 cursor-pointer rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-indigo-700 shadow-md transition hover:bg-indigo-50 active:scale-[0.99]"
           >
-            Start 50-Mark Test &rarr;
+            Start {questionCount}-Q Test &rarr;
           </button>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/15 pt-5 text-xs text-indigo-100">
-          <div>
-            <div className="font-bold text-white">50 Marks</div>
-            <div>1 pt per question</div>
-          </div>
-          <div>
-            <div className="font-bold text-white">50:50 + Hints</div>
-            <div>Engage, never skip</div>
-          </div>
-          <div>
-            <div className="font-bold text-white">Offline PWA</div>
-            <div>Works without internet</div>
-          </div>
+        {/* Question Count Picker */}
+        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/15 pt-5">
+          <span className="mr-1 text-xs font-semibold text-indigo-100">
+            Questions per test:
+          </span>
+          {PRESET_COUNTS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => onChangeCount(preset)}
+              className={`cursor-pointer rounded-xl px-3 py-1 text-xs font-bold transition ${
+                questionCount === preset
+                  ? "bg-white text-indigo-700 shadow-xs"
+                  : "bg-white/15 text-white hover:bg-white/25"
+              }`}
+            >
+              {preset}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => onChangeCount(totalInBank)}
+            className={`cursor-pointer rounded-xl px-3 py-1 text-xs font-bold transition ${
+              questionCount === totalInBank
+                ? "bg-white text-indigo-700 shadow-xs"
+                : "bg-white/15 text-white hover:bg-white/25"
+            }`}
+          >
+            All ({totalInBank})
+          </button>
+
+          <label className="ml-auto flex items-center gap-1.5 text-xs text-indigo-100">
+            <span>Custom:</span>
+            <input
+              type="number"
+              min={1}
+              max={totalInBank}
+              value={questionCount}
+              onChange={(e) => {
+                const v = Math.max(1, Math.min(totalInBank, Number(e.target.value) || 1));
+                onChangeCount(v);
+              }}
+              className="w-16 rounded-lg border border-white/25 bg-white/15 px-2 py-1 text-center font-mono text-xs font-bold text-white outline-none focus:bg-white/25"
+            />
+          </label>
         </div>
       </section>
 
@@ -127,7 +180,7 @@ export function HomeView({
           <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
             Blocks 1 &amp; 2
           </div>
-          <div className="mt-1 font-bold">C Programming (50 Qs)</div>
+          <div className="mt-1 font-bold">C Programming ({questionCount} Qs)</div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Pointers, structs, strings, loops, files
           </p>
@@ -141,7 +194,7 @@ export function HomeView({
           <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
             Blocks 3 &amp; 4
           </div>
-          <div className="mt-1 font-bold">Python (50 Qs)</div>
+          <div className="mt-1 font-bold">Python ({questionCount} Qs)</div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             OOP, coroutines, generators, MySQL, pandas
           </p>
@@ -149,15 +202,15 @@ export function HomeView({
 
         <button
           type="button"
-          onClick={() => onStart("marathon", "all")}
+          onClick={() => onStart("marathon", "all", totalInBank)}
           className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-400 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500"
         >
           <div className="text-xs font-bold text-amber-600 dark:text-amber-400">
             3–5 Hour Sweep
           </div>
-          <div className="mt-1 font-bold">Full Marathon ({totalInBank})</div>
+          <div className="mt-1 font-bold">All Unseen ({unseenCount || totalInBank})</div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Every question shuffled in one session
+            Every remaining unseen question in one session
           </p>
         </button>
       </section>
@@ -169,7 +222,7 @@ export function HomeView({
             Practice by Unit
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            100+ questions per unit
+            Draws up to {questionCount} unseen Qs per unit
           </span>
         </div>
 
@@ -178,7 +231,7 @@ export function HomeView({
             <button
               key={m.unit}
               type="button"
-              onClick={() => onStart("marathon", String(m.unit))}
+              onClick={() => onStart("marathon", String(m.unit), questionCount)}
               className="cursor-pointer rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-left transition hover:border-indigo-500 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-800/50 dark:hover:border-indigo-500 dark:hover:bg-indigo-950/30"
             >
               <div className="flex items-center justify-between">
