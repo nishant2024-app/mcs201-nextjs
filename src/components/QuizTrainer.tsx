@@ -2,6 +2,10 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { HomeView } from "@/components/HomeView";
+import {
+  PwaRegistrar,
+  type BeforeInstallPromptEvent,
+} from "@/components/PwaRegistrar";
 import { QuizView } from "@/components/QuizView";
 import { SummaryView } from "@/components/SummaryView";
 import {
@@ -34,17 +38,29 @@ export default function QuizTrainer({
   const [answered, setAnswered] = useState(0);
   const [streak, setStreak] = useState(0);
   const [chosenIdx, setChosenIdx] = useState<number | null>(null);
+  const [eliminated, setEliminated] = useState<number[]>([]);
+  const [lifelinesLeft, setLifelinesLeft] = useState(3);
+  const [hintOpen, setHintOpen] = useState(false);
+  const [history, setHistory] = useState<("ok" | "bad")[]>([]);
   const [wrong, setWrong] = useState<WrongAnswer[]>([]);
   const [byUnit, setByUnit] = useState<UnitStatsMap>({});
   const [loading, setLoading] = useState(false);
   const [dark, setDark] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [installEvt, setInstallEvt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
     if (screen !== "quiz") return;
     const timer = setInterval(() => setElapsed((t) => t + 1), 1000);
     return () => clearInterval(timer);
   }, [screen]);
+
+  const handleInstall = useCallback(async () => {
+    if (!installEvt) return;
+    await installEvt.prompt();
+    await installEvt.userChoice;
+    setInstallEvt(null);
+  }, [installEvt]);
 
   const startSession = useCallback(async (nextMode: QuizMode, nextUnit: string) => {
     setMode(nextMode);
@@ -62,6 +78,10 @@ export default function QuizTrainer({
       setAnswered(0);
       setStreak(0);
       setChosenIdx(null);
+      setEliminated([]);
+      setLifelinesLeft(nextMode === "marathon" ? 10 : 3);
+      setHintOpen(false);
+      setHistory([]);
       setWrong([]);
       setByUnit({});
       setElapsed(0);
@@ -75,11 +95,12 @@ export default function QuizTrainer({
 
   const selectOption = useCallback(
     (optIdx: number) => {
-      if (locked || !current || screen !== "quiz") return;
+      if (locked || !current || screen !== "quiz" || eliminated.includes(optIdx)) return;
       setChosenIdx(optIdx);
       setAnswered((a) => a + 1);
 
       const isCorrect = optIdx === current.ans;
+      setHistory((h) => [...h, isCorrect ? "ok" : "bad"]);
       setByUnit((prev) => {
         const cur = prev[current.unit] || { right: 0, total: 0 };
         return {
@@ -99,8 +120,19 @@ export default function QuizTrainer({
         setWrong((w) => [...w, { question: current, chosenIdx: optIdx }]);
       }
     },
-    [locked, current, screen]
+    [locked, current, screen, eliminated]
   );
+
+  const useFiftyFifty = useCallback(() => {
+    if (locked || !current || lifelinesLeft <= 0 || eliminated.length > 0) return;
+    const wrongIndices = [0, 1, 2, 3].filter((i) => i !== current.ans);
+    for (let i = wrongIndices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+    }
+    setEliminated(wrongIndices.slice(0, 2));
+    setLifelinesLeft((l) => l - 1);
+  }, [locked, current, lifelinesLeft, eliminated.length]);
 
   const goNext = useCallback(() => {
     if (!locked) return;
@@ -109,17 +141,10 @@ export default function QuizTrainer({
     } else {
       setIdx((i) => i + 1);
       setChosenIdx(null);
+      setEliminated([]);
+      setHintOpen(false);
     }
   }, [locked, idx, deck.length]);
-
-  const skipQuestion = useCallback(() => {
-    if (locked || screen !== "quiz") return;
-    if (idx + 1 >= deck.length) {
-      setScreen("summary");
-    } else {
-      setIdx((i) => i + 1);
-    }
-  }, [locked, screen, idx, deck.length]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -137,6 +162,8 @@ export default function QuizTrainer({
       };
       if (k in map && !locked) {
         selectOption(map[k]);
+      } else if (k === "h" && !locked) {
+        setHintOpen((v) => !v);
       } else if ((e.key === "Enter" || e.key === "ArrowRight") && locked) {
         goNext();
       }
@@ -147,12 +174,15 @@ export default function QuizTrainer({
 
   return (
     <div className={dark ? "dark" : ""}>
+      <PwaRegistrar onInstallAvailable={setInstallEvt} />
       <div className="min-h-screen bg-slate-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
         {screen === "home" && (
           <HomeView
             totalInBank={totalInBank}
             unitsMeta={unitsMeta}
             dark={dark}
+            canInstall={installEvt !== null}
+            onInstall={handleInstall}
             onToggleDark={() => setDark((d) => !d)}
             onStart={startSession}
           />
@@ -169,12 +199,17 @@ export default function QuizTrainer({
             streak={streak}
             elapsed={elapsed}
             chosenIdx={chosenIdx}
+            eliminated={eliminated}
+            lifelinesLeft={lifelinesLeft}
+            hintOpen={hintOpen}
+            history={history}
             loading={loading}
             dark={dark}
             onToggleDark={() => setDark((d) => !d)}
             onHome={() => setScreen("home")}
             onSelect={selectOption}
-            onSkip={skipQuestion}
+            onUseFiftyFifty={useFiftyFifty}
+            onToggleHint={() => setHintOpen((v) => !v)}
             onNext={goNext}
             onFinish={() => setScreen("summary")}
           />

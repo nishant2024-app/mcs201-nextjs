@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit, Nunito, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const jakartaSans = Plus_Jakarta_Sans({
+const outfit = Outfit({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const nunito = Nunito({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -14,10 +20,25 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#4f46e5",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "MCS-201 (C & Python) — Exam MCQ Trainer",
+  title: "MCS-201 (C & Python) — Exam MCQ PWA",
   description:
-    "Focused 50-mark random MCQ trainer for IGNOU MCS-201 covering all 16 units (1,621 unique questions). Zero progress stored.",
+    "Installable 50-mark random MCQ trainer for IGNOU MCS-201 covering all 16 units (1,621 unique questions). Zero progress stored.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "MCS-201",
+  },
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${outfit.variable} ${nunito.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">{children}</body>
     </html>

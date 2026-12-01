@@ -24,6 +24,8 @@ interface HomeViewProps {
   totalInBank: number;
   unitsMeta: UnitMeta[];
   dark: boolean;
+  canInstall: boolean;
+  onInstall: () => void;
   onToggleDark: () => void;
   onStart: (mode: QuizMode, unit: string) => void;
 }
@@ -32,13 +34,15 @@ export function HomeView({
   totalInBank,
   unitsMeta,
   dark,
+  canInstall,
+  onInstall,
   onToggleDark,
   onStart,
 }: HomeViewProps) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-10">
       {/* Top Utility Bar */}
-      <header className="mb-6 flex items-center justify-between">
+      <header className="mb-6 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-xs font-extrabold tracking-tight text-white shadow-sm">
             201
@@ -46,18 +50,29 @@ export function HomeView({
           <div>
             <div className="text-sm font-bold tracking-tight">MCS-201 Trainer</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              {totalInBank.toLocaleString()} MCQs &bull; Zero Progress Stored
+              {totalInBank.toLocaleString()} MCQs &bull; Installable PWA &bull; Zero Progress Saved
             </div>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleDark}
-          className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          {dark ? "Light Theme" : "Dark Theme"}
-        </button>
+        <div className="flex items-center gap-2">
+          {canInstall && (
+            <button
+              type="button"
+              onClick={onInstall}
+              className="cursor-pointer rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700"
+            >
+              Install App
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onToggleDark}
+            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {dark ? "Light Theme" : "Dark Theme"}
+          </button>
+        </div>
       </header>
 
       {/* Primary Hero Card */}
@@ -71,9 +86,9 @@ export function HomeView({
               50-Mark Exam Practice
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-indigo-100">
-              Randomized 50-question tests drawn from {totalInBank.toLocaleString()} unique
-              syllabus and PYQ items. Pick an option to reveal the answer and explanation
-              immediately.
+              Every question counts—no skipping! Use <strong>50:50 Lifelines</strong> or{" "}
+              <strong>Concept Hints</strong> when stuck, build your{" "}
+              <strong>Combo Streak</strong>, and master all 16 units in 3–5 hours.
             </p>
           </div>
 
@@ -92,12 +107,12 @@ export function HomeView({
             <div>1 pt per question</div>
           </div>
           <div>
-            <div className="font-bold text-white">16 Units</div>
-            <div>C (1–8) &amp; Python (9–16)</div>
+            <div className="font-bold text-white">50:50 + Hints</div>
+            <div>Engage, never skip</div>
           </div>
           <div>
-            <div className="font-bold text-white">In-Memory</div>
-            <div>Nothing saved on disk</div>
+            <div className="font-bold text-white">Offline PWA</div>
+            <div>Works without internet</div>
           </div>
         </div>
       </section>
