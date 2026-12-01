@@ -48,6 +48,7 @@ export default function QuizTrainer({
   const [dark, setDark] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [installEvt, setInstallEvt] = useState<BeforeInstallPromptEvent | null>(null);
+  const seenIdsRef = React.useRef<Set<number>>(new Set());
 
   useEffect(() => {
     if (screen !== "quiz") return;
@@ -68,10 +69,26 @@ export default function QuizTrainer({
     setLoading(true);
     setScreen("quiz");
     try {
-      const res = await fetch(`/api/questions?mode=${nextMode}&unit=${nextUnit}`, {
+      const res = await fetch("/api/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         cache: "no-store",
+        body: JSON.stringify({
+          mode: nextMode,
+          unit: nextUnit,
+          excludeIds: Array.from(seenIdsRef.current),
+        }),
       });
-      const data = (await res.json()) as { questions: Question[] };
+      const data = (await res.json()) as {
+        questions: Question[];
+        poolReset?: boolean;
+      };
+      if (data.poolReset) {
+        seenIdsRef.current.clear();
+      }
+      for (const q of data.questions) {
+        seenIdsRef.current.add(q.id);
+      }
       setDeck(data.questions);
       setIdx(0);
       setScore(0);

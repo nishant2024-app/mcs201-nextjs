@@ -27,8 +27,9 @@ export function shuffleQuestions<T>(items: readonly T[]): T[] {
 export function selectQuestions(
   all: readonly Question[],
   mode: QuizMode,
-  unitParam: string
-): Question[] {
+  unitParam: string,
+  excludeIds?: ReadonlySet<number>
+): { questions: Question[]; poolReset: boolean } {
   let pool: readonly Question[] = all;
 
   if (unitParam !== "all") {
@@ -42,13 +43,23 @@ export function selectQuestions(
     pool = all.filter((q) => q.unit >= 9 && q.unit <= 16);
   }
 
-  const shuffled = shuffleQuestions(pool);
+  let poolReset = false;
+  let candidates = excludeIds?.size
+    ? pool.filter((q) => !excludeIds.has(q.id))
+    : pool;
+
+  if (candidates.length === 0) {
+    candidates = pool;
+    poolReset = true;
+  }
+
+  const shuffled = shuffleQuestions(candidates);
   const limit =
     mode === "marathon" || unitParam !== "all"
       ? shuffled.length
       : Math.min(50, shuffled.length);
 
-  return shuffled.slice(0, limit);
+  return { questions: shuffled.slice(0, limit), poolReset };
 }
 
 export function getModeLabel(mode: QuizMode, unit: string): string {
