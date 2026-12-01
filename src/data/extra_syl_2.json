@@ -1,0 +1,1302 @@
+[
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In Modular Programming with C, what is the primary purpose of decomposing a large program into functions?",
+    "options": [
+      "To eliminate the need for a main() function",
+      "To break complex logic into smaller, well-defined, reusable subprograms that are easier to debug and understand",
+      "To force all variables in the program to use global memory",
+      "To bypass the compiler's type-checking phase"
+    ],
+    "ans": 1,
+    "exp": "Functions support modular programming by breaking a large program into smaller, self-contained subprograms (modules) that perform well-defined tasks, reducing complexity and simplifying debugging."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "When main() calls another function sample(), what happens to the execution of main()?",
+    "options": [
+      "main() terminates permanently as soon as sample() starts",
+      "main() and sample() execute simultaneously on the same thread",
+      "main() is suspended while sample() executes, then resumes at the statement immediately following the call",
+      "main() restarts from its very first statement after sample() finishes"
+    ],
+    "ans": 2,
+    "exp": "When a function is called, control transfers to the called function while the calling function is suspended; once the called function finishes, control returns to the statement following the function call."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which rule governs how a function_name is formed in C?",
+    "options": [
+      "It must begin with a digit or underscore",
+      "It follows the same naming rules as C variable names / identifiers",
+      "It must always end with the suffix _func",
+      "It can contain spaces if enclosed in parentheses"
+    ],
+    "ans": 1,
+    "exp": "In C function syntax, a function_name is formed in the same way as variable names and identifiers."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What is the key difference between a function declaration and a function definition?",
+    "options": [
+      "A declaration specifies only the return type, name, and argument list without a body, whereas a definition includes the executable body",
+      "A declaration allocates stack memory, whereas a definition does not",
+      "A definition omits the return type, whereas a declaration requires it",
+      "A declaration must appear inside printf(), whereas a definition appears outside main()"
+    ],
+    "ans": 0,
+    "exp": "A function declaration specifies only the function name, argument list, and return type ending with a semicolon, with no function body attached."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Why does placing main() before the definition of square() without a function prototype cause a C compiler error?",
+    "options": [
+      "C requires main() to always be the last function in every source file",
+      "Compilation proceeds from the beginning of the file, so the compiler has not yet seen square() when it encounters the call inside main()",
+      "User-defined functions cannot be called from main() unless declared extern",
+      "Function bodies are only compiled if they contain a printf() statement"
+    ],
+    "ans": 1,
+    "exp": "Because compilation starts from the first statement of the program, if main() appears before square() without a prior declaration or prototype, the compiler does not yet know about square()."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which function prototype correctly matches the definition: float temperature(float c, float f) { ... }?",
+    "options": [
+      "temperature(c, f);",
+      "float temperature(float, float);",
+      "void temperature(float c, float f);",
+      "int temperature(float, float);"
+    ],
+    "ans": 1,
+    "exp": "A function prototype must specify the return type (float) and the number and types of arguments (two floats); parameter variable names are optional."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What is the purpose of specifying void as the return type in 'void square(int no)'?",
+    "options": [
+      "To indicate the function returns an integer by default",
+      "To indicate the function takes zero arguments",
+      "To indicate the function does not return any value to the calling function",
+      "To prevent the function from using local variables"
+    ],
+    "ans": 2,
+    "exp": "When a function does not return any value to its caller, the void specifier is used as its return type."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In 'int greater(int x, int y) { if (x > y) return (x); else return (y); }', what happens when x = 5 and y = 3?",
+    "options": [
+      "Both return statements execute sequentially before leaving the function",
+      "Control returns immediately to the caller with 5 when the first return executes, skipping any remaining statements in greater()",
+      "A compile-time error occurs because a function may contain at most one return statement",
+      "The function returns both 5 and 3 as a pair"
+    ],
+    "ans": 1,
+    "exp": "A function may contain multiple conditional return statements; as soon as the first matching return executes, control returns to the caller and any subsequent statements in the function are not executed."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In a function defined as 'float func_float(int a) { float f; ... return (f); }', what rule must be satisfied for the return statement?",
+    "options": [
+      "The value returned by return must always be an int regardless of the header",
+      "The data type of the returned value and the return type specifier in the function declaration should match",
+      "Only constants, not variables like f, may appear inside return()",
+      "Every return statement must also print the value before returning"
+    ],
+    "ans": 1,
+    "exp": "A function can return any C data type, provided the value returned by the return statement matches the type specifier used in the function declaration."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "According to the MCS-201 syllabus (Check Your Progress 2), which of the following return statements is INVALID because a C function can return only one value at a time?",
+    "options": [
+      "return (a);",
+      "return (22.44);",
+      "return;",
+      "return (z, 13);"
+    ],
+    "ans": 3,
+    "exp": "Unit 5 explicitly notes that while you can pass any number of arguments, a function can return only one value at a time, marking multi-value forms like return (z, 13); and return (x*x, y*y); as invalid."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "How does a variable's 'storage class' differ from its 'data type' in C?",
+    "options": [
+      "Data type determines the kind of value stored, whereas storage class determines the variable's permanence (lifetime) and scope",
+      "Data type applies only to global variables, whereas storage class applies only to local variables",
+      "Storage class determines how many bytes an int occupies, whereas data type determines scope",
+      "They are two interchangeable terms for the exact same property"
+    ],
+    "ans": 0,
+    "exp": "Data type refers to the type of value represented by a variable, whereas storage class refers to the permanence of the variable and its scope (the portion of the program over which it is recognized)."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In 'main(int argc, char *argv[]) { int a, b; double d; ... }', which variables belong to the automatic (auto) storage class?",
+    "options": [
+      "Only a and b",
+      "Only a, b, and d",
+      "All of a, b, d, argc, and argv[]",
+      "None, unless explicitly prefixed with the keyword auto"
+    ],
+    "ans": 2,
+    "exp": "Variables declared inside a function (a, b, d) as well as all formal parameters (argc and argv[]) automatically have the auto storage class; writing 'auto' is optional."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Suppose two different functions fn1() and fn2() both declare an automatic variable named 'int count;'. How does C treat them?",
+    "options": [
+      "It causes a redefinition compile-time error",
+      "They share the same memory location",
+      "They are treated as two completely separate, independent local variables",
+      "The compiler automatically converts one of them to static"
+    ],
+    "ans": 2,
+    "exp": "Automatic variables declared in different functions, even when they have the same name, are treated as distinct variables whose scopes are limited to their own functions."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which rule applies to initializing an external (global) variable or a static variable at the point of definition?",
+    "options": [
+      "The initial value must be a constant, not a runtime expression",
+      "External variables cannot be initialized at definition",
+      "If no initial value is specified, they contain garbage values",
+      "Static variables are re-initialized every time the function is called"
+    ],
+    "ans": 0,
+    "exp": "External and static variables can be assigned initial values in their definitions, but those initial values must be constants rather than expressions; if omitted, they default to zero."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What is the default initial value of an external (global) variable if no explicit initializer is provided?",
+    "options": [
+      "An unpredictable garbage value",
+      "Zero (0)",
+      "-1 (EOF)",
+      "It fails to compile unless explicitly initialized"
+    ],
+    "ans": 1,
+    "exp": "If an initial value is not included in an external variable definition, C automatically assigns it a value of zero."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What is the difference between an external variable DEFINITION and an external variable DECLARATION?",
+    "options": [
+      "A definition uses the extern keyword and allocates no storage; a declaration allocates storage",
+      "A definition allocates storage space and does not require extern, whereas a declaration begins with extern and allocates no storage",
+      "Both allocate separate copies of memory in every function",
+      "A declaration can only appear after main(), never inside a function"
+    ],
+    "ans": 1,
+    "exp": "An external definition lies outside functions, allocates storage space, and omits extern; an external declaration begins with extern (needed when accessing a variable defined later or in another file) and allocates no storage."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What is the output of the following program?\n#include <stdio.h>\nint gv;\nvoid function1(void) { gv = 15; }\nint main(void) {\n    gv = 10;\n    printf(\"%d \", gv);\n    function1();\n    printf(\"%d\", gv);\n    return 0;\n}",
+    "options": [
+      "10 10",
+      "15 15",
+      "10 15",
+      "0 15"
+    ],
+    "ans": 2,
+    "exp": "gv is a global variable accessible to both main() and function1(). It initially holds 10, and after function1() assigns 15 to gv, main() prints 15."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Why does declaring a frequently used loop counter as 'register int m;' reduce machine code size and execution time?",
+    "options": [
+      "Because it shrinks the C source file on disk",
+      "Because storing the value in a CPU register requires fewer instructions and fewer memory data transfers during arithmetic/logical operations",
+      "Because register variables are shared globally across all functions",
+      "Because register variables skip loop termination checks"
+    ],
+    "ans": 1,
+    "exp": "Arithmetic and logical operations are performed in CPU registers; keeping variables in registers reduces execution time and machine code size (not source code size) due to fewer instructions and data transfers."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which statement about 'register' variables is TRUE according to Unit 5?",
+    "options": [
+      "A program can hold hundreds of variables simultaneously in CPU registers",
+      "You can apply the & address-of operator to a register variable",
+      "Usually only 2 or 3 register variables are used in a program, commonly for loop indices of int or same-size types",
+      "Register variables retain their values permanently after the function exits"
+    ],
+    "ans": 2,
+    "exp": "Typically only 2 or 3 register variables are available in a program; they are commonly used as loop indices (int, short, or unsigned), have automatic scope, and cannot have '&' or pointers applied to them."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In Unit 5's classification of function invoking, what characterizes a 'Type 1: No arguments and no return value' function?",
+    "options": [
+      "Two-way data communication occurs between caller and callee",
+      "Only program control is transferred, with no data communication between calling and called functions",
+      "Data flows only from the called function back to the caller",
+      "It must be declared with the static storage class"
+    ],
+    "ans": 1,
+    "exp": "A function with no arguments and no return value neither receives data from nor sends data back to the calling function; only program control is transferred."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which category of function invoking provides TWO-WAY data communication between the calling and called functions?",
+    "options": [
+      "With no arguments and no return value",
+      "With no arguments and with return value",
+      "With arguments and no return value",
+      "With arguments and with return value"
+    ],
+    "ans": 3,
+    "exp": "Passing arguments sends data from caller to callee, and returning a value sends data back from callee to caller, achieving two-way communication."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "When invoking a function that accepts parameters, in which three respects must the actual arguments match the formal arguments?",
+    "options": [
+      "Name, storage class, and memory address",
+      "Type, order, and number",
+      "Scope, return type, and pointer depth",
+      "Variable name, initial value, and line number"
+    ],
+    "ans": 1,
+    "exp": "Actual arguments in the call and formal arguments in the function definition/prototype must match in type, order, and number (their variable names do not need to match)."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "What value does the Type 2 function cal_sum() return to main()?\nint cal_sum(void) {\n    int i, s = 0;\n    for (i = 0; i <= 10; i++)\n        s = s + i;\n    return (s);\n}",
+    "options": [
+      "45",
+      "50",
+      "55",
+      "66"
+    ],
+    "ans": 2,
+    "exp": "The loop sums the integers from 0 through 10 (0+1+2+...+10), producing 55."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "Which statement describes the main advantage and disadvantages of 'Call by Value' in C?",
+    "options": [
+      "Advantage: modifies caller's variables directly; Disadvantage: complex syntax",
+      "Advantage: simple and reduces confusion; Disadvantages: extra memory for formal copies and changes inside the function are not reflected in the caller",
+      "Advantage: uses zero stack memory; Disadvantage: works only for recursion",
+      "Advantage: allows returning multiple values; Disadvantage: forbids local variables"
+    ],
+    "ans": 1,
+    "exp": "Call by value is simple and reduces confusion, but it allocates separate memory for formal arguments and modifications to formal arguments are lost on return instead of updating the caller's actual arguments."
+  },
+  {
+    "unit": 5,
+    "topic": "Functions",
+    "q": "In the recursive power function from Check Your Progress 4:\nint power(int a, int b) {\n    if (b == 0) return (1);\n    else return (a * power(a, b - 1));\n}\nWhat is the role of 'if (b == 0) return (1);' and what does power(3, 4) return?",
+    "options": [
+      "It is the recursive step; returns 12",
+      "It is the terminating (base) condition; returns 81",
+      "It is an optional optimization; returns 64",
+      "It causes infinite recursion; returns 0"
+    ],
+    "ans": 1,
+    "exp": "Every recursive function needs a terminating condition so calls do not continue indefinitely. When b reaches 0, power(a, 0) returns 1, unwinding 3*3*3*3*1 = 81."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Why are arrays alone inadequate for representing a complete employee record (such as name, age, hours worked, and salary)?",
+    "options": [
+      "Arrays cannot store floating-point numbers",
+      "Arrays can only group elements of the same (homogeneous) data type, whereas structures group related data of different (heterogeneous) types",
+      "Arrays cannot be passed to functions",
+      "Arrays cannot have more than 10 elements"
+    ],
+    "ans": 1,
+    "exp": "An array is a collection of homogeneous elements of the same data type, whereas a structure is a user-defined data type that groups heterogeneous member variables together."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Consider the declaration:\nstruct {\n    int roll_no;\n    char name[20];\n} stud1, stud2;\nWhat is a limitation of omitting the structure tag here?",
+    "options": [
+      "It is a syntax error in C",
+      "No memory is allocated for stud1 and stud2",
+      "You cannot declare additional variables of this structure type later in the program",
+      "Its members cannot be accessed with the dot operator"
+    ],
+    "ans": 2,
+    "exp": "Declaring an untagged structure with instances stud1 and stud2 is valid and allocates memory for them, but without a tag name you cannot declare more variables of that structure later."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "How much storage is allocated by the typedef statement alone?\ntypedef struct country {\n    char name[20];\n    int population;\n    char language[10];\n} Country;",
+    "options": [
+      "30 bytes",
+      "34 bytes",
+      "0 bytes (it only defines a new type name without allocating storage)",
+      "4 bytes for a pointer"
+    ],
+    "ans": 2,
+    "exp": "A typedef statement does not occupy any storage; it merely defines a new type name (Country) that can later be used to declare variables."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "After defining 'typedef struct country { char name[20]; int population; } Country;', how may variables of this structure type be declared?",
+    "options": [
+      "Only as 'Country c1;'",
+      "Only as 'struct Country c1;'",
+      "Either as 'struct country c1;' or as 'Country c1;'",
+      "Only as 'typedef country c1;'"
+    ],
+    "ans": 2,
+    "exp": "When both a structure tag (country) and a typedef name (Country) are provided, variables can be declared using either 'struct country' or 'Country'."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "What is the practical difference between 'struct x1 { int a; };' and 'typedef struct { int a; } x2;' (Check Your Progress 1)?",
+    "options": [
+      "x2 allows declaring variables without prefixing the keyword struct, whereas x1 requires 'struct x1'",
+      "x1 allocates memory immediately, whereas x2 cannot be instantiated",
+      "x2 creates a union rather than a structure",
+      "x1 supports dot-operator access while x2 requires '->'"
+    ],
+    "ans": 0,
+    "exp": "The first form defines a structure tag requiring 'struct x1' when declaring variables; the second defines a typedef alias x2 so instances are declared directly as 'x2 var;' without the struct keyword."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Why does sizeof(struct S) sometimes include padding at the END of a structure even when only a single variable of type struct S is declared?",
+    "options": [
+      "To reserve space for future members added at runtime",
+      "To preserve alignment properties when an array of contiguous structures is allocated, keeping sizeof consistent",
+      "Because C rounds every struct size up to a power of two",
+      "To store the structure tag string inside each instance"
+    ],
+    "ans": 1,
+    "exp": "Trailing end padding ensures every element in a contiguous array of structures remains properly aligned; the padding stays even for a single variable so sizeof always returns a consistent size."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Which declaration defines a 'date' structure template AND declares an instance named 'current_date' in a single statement (Check Your Progress 1)?",
+    "options": [
+      "struct date current_date { char month[2]; char day[2]; char year[4]; };",
+      "struct date { char month[2]; char day[2]; char year[4]; } current_date;",
+      "struct { char month[2]; char day[2]; char year[4]; } date = current_date;",
+      "current_date struct date { char month[2]; char day[2]; char year[4]; };"
+    ],
+    "ans": 1,
+    "exp": "Placing instance variable names between the closing brace '}' and the semicolon ';' defines the tagged structure and declares its instance(s) together."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Given 'struct student { int roll_no; char name[20]; } s1;', why does Example 6.1 write 'scanf(\"%d\", &s1.roll_no);' with '&' but 'scanf(\"%s\", s1.name);' without '&'?",
+    "options": [
+      "The %s specifier forbids pointers",
+      "roll_no is a scalar int whose address must be passed via &, whereas s1.name is a char array whose name already evaluates to its starting address",
+      "Arrays inside structures are automatically passed by value to scanf",
+      "The dot operator automatically applies & to char members"
+    ],
+    "ans": 1,
+    "exp": "Individual scalar members like s1.roll_no require '&' to pass their address to scanf(), whereas array members like s1.name decay to the address of their first element."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "When initializing a structure variable at declaration using braces (e.g., struct sale mysale = {\"XYZ\", \"kit\", 600.00};), how are values matched to members?",
+    "options": [
+      "Alphabetically by member name",
+      "By matching data types regardless of position",
+      "In the exact order in which the members are listed in the structure definition",
+      "In reverse order starting from the last member"
+    ],
+    "ans": 2,
+    "exp": "Initialization values inside braces are assigned to structure members strictly in the order in which those members appear in the structure definition."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Given:\nstruct customer { char firm[20]; char contact[25]; };\nstruct sale { struct customer buyer1; char item[20]; float amt; } mysale = { {\"XYZ Industries\", \"Tyran Adams\"}, \"toolskit\", 600.00 };\nWhich expression accesses the string \"Tyran Adams\"?",
+    "options": [
+      "mysale.contact",
+      "mysale.customer.contact",
+      "mysale.buyer1.contact",
+      "buyer1.mysale.contact"
+    ],
+    "ans": 2,
+    "exp": "Because buyer1 is the member name of type struct customer inside mysale, nested member access uses two dot operators: mysale.buyer1.contact."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "In older versions of C (before passing structures by value was supported), how did programmers pass a structure to a function?",
+    "options": [
+      "Only by passing each member individually as separate arguments",
+      "Only by passing the structure's address (a pointer to the structure) and using '->' inside the function",
+      "Only by converting the structure into a string first",
+      "Structures could never be passed to functions in older C"
+    ],
+    "ans": 1,
+    "exp": "Older C required passing a pointer to the structure (its address), accessing members inside the function using the indirect membership operator (->)."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "When a function returns an entire structure by value to its caller, which requirement MUST be met?",
+    "options": [
+      "The function return type must be void *",
+      "The function return type and the receiving variable in the caller must have the identical struct type",
+      "The structure must contain at most two members",
+      "The structure cannot contain any array members"
+    ],
+    "ans": 1,
+    "exp": "A function returning an entire structure must declare the matching struct type as its return type, and the returned structure must be assigned to a variable of the identical struct type."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Why does ANSI C disallow compilers from returning structures by copying them into a single shared static memory location (Check Your Progress 2)?",
+    "options": [
+      "Static memory cannot store integers",
+      "It would make functions that return structures non-reentrant",
+      "Static memory is always read-only",
+      "It would double the size of struct variables"
+    ],
+    "ans": 1,
+    "exp": "Using a fixed static location for structure return values makes functions non-reentrant (e.g., breaking nested or recursive calls), which ANSI C disallows; compilers instead use a caller-supplied hidden pointer argument."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "According to Check Your Progress 2 in Unit 6 (ANSI C89), how can you pass constant values to a function that accepts a 'struct' parameter by value?",
+    "options": [
+      "Write the brace initializer directly inside the function call like func({1, 2});",
+      "Use a temporary initialized structure variable or a small helper function that builds and returns the structure",
+      "Pass the constants as a comma-separated string",
+      "Cast an integer constant directly to the struct type"
+    ],
+    "ans": 1,
+    "exp": "Unit 6 notes that ANSI C89 has no way of generating anonymous structure values inline in a call, so you use a temporary structure variable or a structure-building function."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "What is the output of the following program from Check Your Progress 2?\n#include <stdio.h>\nint main(void) {\n    struct pqr { int x; };\n    struct pqr pqr;\n    pqr.x = 10;\n    printf(\"%d\", pqr.x);\n    return 0;\n}",
+    "options": [
+      "Compile-time error: pqr is redeclared",
+      "0",
+      "10",
+      "Garbage value"
+    ],
+    "ans": 2,
+    "exp": "Structure tags and ordinary variable names occupy separate namespaces in C, so 'struct pqr pqr;' is completely valid and outputs 10."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Given 'struct sal { char name[30]; int no_days_worked; int daily_wage; };', how does Example 6.6 compute the payable salary from 'struct sal amt;'?",
+    "options": [
+      "amt.no_days_worked + amt.daily_wage",
+      "amt.no_days_worked * amt.daily_wage",
+      "sal.no_days_worked * sal.daily_wage",
+      "amt->no_days_worked * amt->daily_wage"
+    ],
+    "ans": 1,
+    "exp": "Since amt is a structure variable (not a pointer), members are accessed with the dot operator: amt.no_days_worked * amt.daily_wage."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "For an array of structures declared as 'struct student stud[20];', what are the valid expressions for the first and last student's roll_no?",
+    "options": [
+      "stud[1].roll_no and stud[20].roll_no",
+      "stud[0].roll_no and stud[19].roll_no",
+      "stud.roll_no[0] and stud.roll_no[19]",
+      "stud[0].roll_no and stud[20].roll_no"
+    ],
+    "ans": 1,
+    "exp": "An array of 20 structures uses 0-based subscripts from 0 to 19, with the subscript attached to the array name: stud[0].roll_no through stud[19].roll_no."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "In Example 6.8:\nstruct student { int roll_no; char name[20]; char course[20]; int subject[3]; } stud[5];\nHow do you access the marks of the 2nd subject (index 1) for the 3rd student (index 2)?",
+    "options": [
+      "stud[1].subject[2]",
+      "stud.subject[2][1]",
+      "stud[2].subject[1]",
+      "stud[3].subject[2]"
+    ],
+    "ans": 2,
+    "exp": "The student array is indexed first (stud[2] for the 3rd student), followed by dot access to the member array subject[1] for the 2nd subject."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Why does Unit 6 recommend a UNION over a STRUCTURE when storing data such as the latest share price quotation where only one member's value is needed at any time?",
+    "options": [
+      "A union allows faster floating-point arithmetic than a struct",
+      "A struct allocates space for all members simultaneously (crowding memory), whereas a union allocates space only for the largest member so all share one location",
+      "A union can store arrays while a struct cannot",
+      "A union automatically saves its data to disk"
+    ],
+    "ans": 1,
+    "exp": "When only one member is needed at a time, a union avoids wasting memory because all members share the same storage area sized to the largest member."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Given 'union temp { int x; char y; float z; };' on a 16-bit system where sizeof(int)=2, sizeof(char)=1, and sizeof(float)=4, how many bytes are allocated to a variable of type union temp?",
+    "options": [
+      "7 bytes",
+      "4 bytes",
+      "2 bytes",
+      "1 byte"
+    ],
+    "ans": 1,
+    "exp": "The memory allocated to a union is equal to the size of its largest data member; here float z is largest at 4 bytes."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "If a program writes values to three members of a union in sequence: u.c = 'A'; u.i = 25; u.f = 9.5f;, which member is reliably available afterward?",
+    "options": [
+      "All three members (u.c, u.i, and u.f)",
+      "Only u.c, because it was assigned first",
+      "Only u.f, because the member updated last occupies the shared storage",
+      "None of them until the union is redeclared"
+    ],
+    "ans": 2,
+    "exp": "Because all union members share the same memory space, writing to a new member overwrites earlier ones; only the member updated last is valid."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Which operator is used to access an individual member of a union variable (not a pointer)?",
+    "options": [
+      "The scope resolution operator (::)",
+      "The dot / member operator (.)",
+      "The hash operator (#)",
+      "The indirection operator alone (*)"
+    ],
+    "ans": 1,
+    "exp": "Individual union members are accessed using the exact same dot operator (.) syntax as structure members."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "Consider Example 6.10:\nunion date_tag {\n    char complete_date[9];\n    struct part_date_tag {\n        char month[2];\n        char break_value1;\n        char day[2];\n        char break_value2;\n        char year[2];\n    } parrt_date;\n} date = {\"01/01/05\"};\nWhat character is at date.parrt_date.break_value1?",
+    "options": [
+      "'0'",
+      "'1'",
+      "'/'",
+      "'\\0'"
+    ],
+    "ans": 2,
+    "exp": "Initializing complete_date with \"01/01/05\" puts '0','1','/' in bytes 0, 1, 2. Because parrt_date overlays the same memory, month[0..1] gets \"01\" and break_value1 (byte 2) holds '/'."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "In Check Your Progress 3, what does printf(\"%d\", sizeof(prq)); print for:\nunion {\n    struct { char x, y, z, w; } xyz;\n    struct { int p, q; } pq;\n    long a;\n    float b;\n    double d;\n} prq;",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "24"
+    ],
+    "ans": 1,
+    "exp": "The largest member of the union prq is double d (8 bytes), so sizeof(prq) outputs 8 (assuming 16-bit int=2 or 32-bit int=4, pq is at most 8 bytes)."
+  },
+  {
+    "unit": 6,
+    "topic": "Structures & Unions",
+    "q": "What happens if a program assigns a value to union member u.nbr, later assigns a value to u.character, and then tries to read u.nbr?",
+    "options": [
+      "u.nbr retains its original value cleanly",
+      "It produces a compile-time error",
+      "It yields erroneous/corrupted output because union members are stored on top of each other",
+      "C automatically saves u.nbr to a backup register"
+    ],
+    "ans": 2,
+    "exp": "Because a union stores its members in overlapping memory, accessing a previously stored member after another member was written results in erroneous output."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Which of the following is one of the three main ways C uses pointers as listed in Unit 7?",
+    "options": [
+      "Replacing all arithmetic operators (+, -, *, /)",
+      "Creating dynamic data structures from heap memory at run-time, handling variable function parameters, and accessing arrays/strings",
+      "Automatically garbage-collecting unused local variables",
+      "Encrypting string literals in source code"
+    ],
+    "ans": 1,
+    "exp": "Unit 7 identifies three main uses of pointers in C: building dynamic data structures from the heap at run-time, handling variable parameters passed to functions, and accessing arrays/strings."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "What are the two parts associated with a pointer concept in C?",
+    "options": [
+      "The variable's name and its source file line number",
+      "The pointer itself (which holds a memory address) and the value pointed to at that address",
+      "The stack segment and the code segment",
+      "The compiler flag and the linker symbol"
+    ],
+    "ans": 1,
+    "exp": "Because a pointer holds an address rather than a direct data value, there are two parts: the pointer holding the address, and the value stored at that address."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Which of the following is NOT listed in Unit 7 as a characteristic advantage of using pointers?",
+    "options": [
+      "Faster program execution because data is manipulated directly via addresses",
+      "Efficient memory access and saving memory space",
+      "Support for dynamic memory allocation",
+      "Eliminating the need to declare variable data types"
+    ],
+    "ans": 3,
+    "exp": "Pointers still require declaring the pointed-to data type; their four listed benefits are faster execution, saving memory space, efficient memory access, and dynamic memory allocation."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Unit 7 (Example 7.1), why does sizeof(int) evaluate to 2 bytes on an older 16-bit PC whereas it evaluates to 4 bytes on a 32-bit PC?",
+    "options": [
+      "sizeof() returns random values on each execution",
+      "In C, the size of a data type such as int is machine-dependent and not fixed across all architectures",
+      "32-bit PCs always double the size of every C type including char",
+      "16-bit PCs store ints as strings"
+    ],
+    "ans": 1,
+    "exp": "Unit 7 explains that in C, the size of a variable type such as int need not be the same across all machines (2 bytes on 16-bit PCs, 4 bytes on 32-bit PCs)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.2, given 'int qty = 5;', what does the expression '*(&qty)' evaluate to?",
+    "options": [
+      "The memory address of qty",
+      "5",
+      "A compile-time error because & and * cannot be combined",
+      "0"
+    ],
+    "ans": 1,
+    "exp": "&qty returns the address of qty, and * dereferences that address to yield the value stored there, so *(&qty) equals qty (5)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Why does Unit 7 use the '%u' format specifier in 'printf(\"Address of qty = %u\\n\", &qty);'?",
+    "options": [
+      "To format the address as a floating-point number",
+      "To print the address as an unsigned integer covering the positive address range",
+      "To convert the address into an ASCII character",
+      "Because %d is forbidden inside printf()"
+    ],
+    "ans": 1,
+    "exp": "Unit 7 notes that %u (unsigned integer) is used in those 16-bit examples to increase the positive numeric range of values an address can cover (such as 65524)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.3, suppose int qty = 5 is stored at address 65524, and int *ptr = &qty; is stored at address 65522. What do 'ptr' and '&ptr' evaluate to respectively?",
+    "options": [
+      "5 and 65524",
+      "65524 and 65522",
+      "65522 and 65524",
+      "65524 and 5"
+    ],
+    "ans": 1,
+    "exp": "ptr holds the address of qty (65524), while &ptr is the memory address where the pointer variable ptr itself resides (65522)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "When initializing a pointer variable with the address of another variable at declaration (e.g., int *p = &x;), what requirement applies to x?",
+    "options": [
+      "x must be a global variable",
+      "x must be declared earlier in the program before the pointer initialization",
+      "x must be declared as a float",
+      "x must be declared after p in the same block"
+    ],
+    "ans": 1,
+    "exp": "Unit 7 emphasizes that the variable whose address is assigned to a pointer variable in its declaration must be declared earlier in the program."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.6:\nint i = 100;\nint *pi = &i;    /* i is at 65524 */\nint **pii = &pi; /* pi is at 65522, pii is at 65520 */\nWhat does the expression '*pii' evaluate to?",
+    "options": [
+      "100",
+      "65520",
+      "65522",
+      "65524"
+    ],
+    "ans": 3,
+    "exp": "pii holds 65522 (the address of pi), so dereferencing it once (*pii) yields the value stored in pi, which is 65524 (the address of i)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Using the same declarations (int i = 100; int *pi = &i; int **pii = &pi;), which two expressions both evaluate to the address of pi?",
+    "options": [
+      "&i and pi",
+      "&pi and pii",
+      "*pii and &pii",
+      "*pi and **pii"
+    ],
+    "ans": 1,
+    "exp": "Since pii is assigned &pi, both &pi and pii hold the address of the pointer variable pi."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Normally an integer cannot be assigned directly to a pointer in C. What is the single integer exception defined by the NULL macro in Unit 7?",
+    "options": [
+      "-1",
+      "0",
+      "1",
+      "65535"
+    ],
+    "ans": 1,
+    "exp": "The integer constant 0 (represented by the macro NULL, '#define NULL 0') is the exception used to represent a null pointer indicating it points to nothing."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Check Your Progress 1, what error occurs when compiling:\nint i = 5;\n&i = 65534;",
+    "options": [
+      "Division by zero at runtime",
+      "Compile-time error: Lvalue Required",
+      "Linker error: undefined symbol i",
+      "No error; i moves to address 65534"
+    ],
+    "ans": 1,
+    "exp": "The left side of an assignment operator must be a modifiable lvalue (an addressable variable or dereferenced pointer); &i is an rvalue expression, causing an 'Lvalue Required' compile-time error."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Suppose 'float *ptr' currently holds address 65526 and sizeof(float) is 4 bytes. What address does 'ptr' hold after executing 'ptr++;'?",
+    "options": [
+      "65527",
+      "65528",
+      "65530",
+      "65534"
+    ],
+    "ans": 2,
+    "exp": "Incrementing a pointer advances it by the size of the data type it points to: 65526 + 4 = 65530."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "When are relational comparisons such as 'ptr1 == ptr2' or 'ptr1 < ptr2' valid and meaningful in C?",
+    "options": [
+      "Whenever ptr1 and ptr2 point to unrelated variables of different types",
+      "When ptr1 and ptr2 refer to the same or related variables, such as elements within the same array",
+      "Only when both pointers are uninitialized",
+      "Only when both pointers are cast to double"
+    ],
+    "ans": 1,
+    "exp": "Pointer comparisons (==, !=, <, etc.) are permissible when the pointers point to the same or related objects, commonly elements of the same array."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Suppose p and q are integer pointers where q is uninitialized. If you write 'p = q;' and then evaluate '*p', what occurs?",
+    "options": [
+      "p is automatically initialized to NULL",
+      "An invalid pointer reference occurs because p also becomes uninitialized",
+      "*p reliably evaluates to 0",
+      "q receives the address of p"
+    ],
+    "ans": 1,
+    "exp": "Assigning an uninitialized pointer q to p makes p uninitialized as well, so dereferencing *p is an invalid pointer reference."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.9:\nvoid periarea(float length, float breadth, float *perimeter, float *area) {\n    *perimeter = 2 * (length + breadth);\n    *area = length * breadth;\n}\nIf called with periarea(23.0, 3.0, &peri, &ar);, what values do peri and ar receive?",
+    "options": [
+      "peri = 26.0, ar = 69.0",
+      "peri = 52.0, ar = 69.0",
+      "peri = 69.0, ar = 52.0",
+      "peri and ar remain unchanged because C uses pass by value"
+    ],
+    "ans": 1,
+    "exp": "Because the addresses &peri and &ar are passed, *perimeter sets peri to 2*(23+3)=52.0 and *area sets ar to 23*3=69.0, returning two computed values."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "To define a function that returns a pointer to float (Example 7.10), what must be explicitly specified?",
+    "options": [
+      "Only the return statement needs an asterisk",
+      "Both the function prototype in the calling function and the function definition header must specify 'float *' as the return type",
+      "The calling function must declare the return type as void",
+      "The function cannot take any parameters"
+    ],
+    "ans": 1,
+    "exp": "A function returning a pointer must explicitly declare the pointer return type (e.g., float *func();) in both the calling function's prototype and the function definition."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Given 'int arr[5] = {10, 20, 30, 40, 50};', why is '&arr[0] = &arr[1];' invalid in C?",
+    "options": [
+      "Array elements cannot store integers",
+      "Expressions like arr, (arr + i), and &arr[0] are non-modifiable addresses and cannot appear on the left side of an assignment",
+      "arr[1] has no memory address",
+      "The & operator cannot be applied to array elements"
+    ],
+    "ans": 1,
+    "exp": "You cannot assign an arbitrary address to an array name or an array element's address, so expressions like arr or &arr[0] cannot appear on the left-hand side of '='."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In the declaration 'int arr[5] = {10, 20, 30, 40, 50};', what does the bare array name 'arr' represent?",
+    "options": [
+      "The value of the first integer (10)",
+      "The entire sequence of 5 integers",
+      "The starting memory address of the array (&arr[0])",
+      "The number of elements in the array (5)"
+    ],
+    "ans": 2,
+    "exp": "An array name without subscripts evaluates to the starting address where the contiguous sequence begins (&arr[0]), not the value 10 or the entire array contents."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Given 'int arr[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};', what does the expression '*(arr + 1)' represent?",
+    "options": [
+      "The integer value 4",
+      "The integer value 2",
+      "A pointer to the first element of row 1 (the second 1-D row {4, 5, 6})",
+      "The address of the last element 9"
+    ],
+    "ans": 2,
+    "exp": "(arr + 1) points to the second 3-element row (row 1), and *(arr + 1) refers to that 1-D row—acting as a pointer to its first element (4)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "How is a 2-dimensional array of 3 rows of integers expressed as a 1-dimensional array of pointers (Section 7.8)?",
+    "options": [
+      "int (*arr)[3];",
+      "int *arr[3];",
+      "int arr*[3];",
+      "int **arr[3];"
+    ],
+    "ans": 1,
+    "exp": "An n-dimensional array can be represented as an (n-1)-dimensional array of pointers; thus a 2D array with 3 rows is declared as 'int *arr[3];'."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.12, given 'int *ptr1[MAXROWS];' and column count 'cols', which statement dynamically allocates memory for row i?",
+    "options": [
+      "ptr1[i] = malloc(cols);",
+      "ptr1[i] = (int *) malloc(cols * sizeof(int));",
+      "ptr1 = (int *) malloc(cols * sizeof(int));",
+      "malloc(ptr1[i], cols * sizeof(int));"
+    ],
+    "ans": 1,
+    "exp": "Each row pointer ptr1[i] is allocated 'cols * sizeof(int)' bytes via malloc() (from <stdlib.h>) and cast to (int *)."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "In Example 7.13:\nshort int palindrome(char *palin, int len) {\n    short int i, j;\n    for (i = 0, j = len - 1; i < len / 2; i++, j--) {\n        if (palin[i] == palin[j]) continue;\n        else return (1);\n    }\n    return (0);\n}\nWhat does palindrome(\"malayalam\", 9) return?",
+    "options": [
+      "0 (indicating it is a palindrome)",
+      "1 (indicating it is a palindrome)",
+      "9 (the string length)",
+      "-1 (error)"
+    ],
+    "ans": 0,
+    "exp": "The function compares symmetric characters from both ends; if any pair mismatches it returns 1, and if all pairs match through the midpoint it returns 0."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Why is an array of string pointers 'char *country[] = {\"INDIA\", \"CHINA\", \"BANGLADESH\"};' more memory-efficient than a 2D array 'char country[3][15];'?",
+    "options": [
+      "String pointers automatically compress ASCII characters",
+      "A 2D array wastes space by reserving fixed columns sized to the longest string for every row, whereas pointers reference strings of varying lengths",
+      "String pointers do not store the '\\0' null terminator",
+      "2D char arrays cannot be initialized at declaration"
+    ],
+    "ans": 1,
+    "exp": "A 2D character array forces every row to have the width of the longest string, wasting memory on shorter strings, whereas an array of char * pointers stores only the exact string lengths."
+  },
+  {
+    "unit": 7,
+    "topic": "Pointers",
+    "q": "Given the declaration from Check Your Progress 3:\nfloat temp[3][2] = {{13.4, 45.5}, {16.6, 47.8}, {20.2, 40.8}};\nWhat do '(*(temp + 2) + 1)' and '*(*(temp + 2))' evaluate to respectively?",
+    "options": [
+      "Value 40.8 and address of 20.2",
+      "Address of 40.8 and value 20.2",
+      "Address of 47.8 and value 16.6",
+      "Value 47.8 and value 40.8"
+    ],
+    "ans": 1,
+    "exp": "(temp + 2) points to row 2 {20.2, 40.8}. Thus (*(temp + 2) + 1) is the address of element [2][1] (40.8), while *(*(temp + 2)) dereferences [2][0] to give 20.2."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "How does the C language conceptually view a file, and how is its end indicated?",
+    "options": [
+      "As a fixed-size 2D table terminated by a semicolon",
+      "As a sequential stream of bytes ending either with an end-of-file marker or at a specified byte count in an administrative data structure",
+      "As a linked list of structs stored only in RAM",
+      "As a collection of independent CPU registers"
+    ],
+    "ans": 1,
+    "exp": "C views a file simply as a sequential stream of bytes ending either with an end-of-file marker or at a specified byte number recorded by the system."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Inside the FILE structure returned by fopen(), what is the integer 'file descriptor' used for?",
+    "options": [
+      "It stores the first character of the file",
+      "It acts as an index into the operating system's open file table, whose entries hold File Control Blocks (FCBs)",
+      "It counts the total number of lines in the file",
+      "It stores the ASCII code of EOF"
+    ],
+    "ans": 1,
+    "exp": "The FILE structure contains an integer file descriptor that serves as an index into the OS open file table, where each entry contains a File Control Block (FCB) administering the file."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Why are fopen(), fread(), fprintf(), and fclose() collectively referred to as a 'buffered file system'?",
+    "options": [
+      "Because the programmer must manually allocate and flush every disk buffer",
+      "Because the library routines automatically maintain the disk buffers required for reading and writing",
+      "Because they only work on RAM disks and never write to hard drives",
+      "Because they buffer files only when opened in binary mode"
+    ],
+    "ans": 1,
+    "exp": "The ANSI C FILE * routines are called buffered because they automatically manage all disk buffers needed for reading and writing behind the scenes."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "According to Table 8.1 in Unit 8, what does the fopen() mode string \"w+t\" do?",
+    "options": [
+      "Opens an existing binary file for read-only access",
+      "Creates a text file for both read and write access",
+      "Appends to a binary file without reading",
+      "Opens a text file for read-only access without truncating"
+    ],
+    "ans": 1,
+    "exp": "In Table 8.1, \"w+t\" creates a text file for both read and write access (similar to \"w+\" specifically indicating text mode)."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "What happens if a C program finishes executing normally without explicitly calling fclose(fp), and what happens after fclose(fp) IS called?",
+    "options": [
+      "The file is deleted if fclose() is omitted; after fclose(), fp can still be read",
+      "The OS normally closes open files when execution terminates; once closed via fclose(), the stream cannot be used further unless reopened",
+      "The program hangs indefinitely until fclose() is called",
+      "fclose() permanently locks the file on disk so no program can open it again"
+    ],
+    "ans": 1,
+    "exp": "If fclose() is not called explicitly, the OS normally closes the file when the program terminates; once closed by fclose(), the file pointer cannot be used further unless reopened."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Which sequence of internal cleanup actions does fclose(FILE *fptr) perform?",
+    "options": [
+      "Deletes the file from disk and resets errno to 0",
+      "Flushes unwritten buffered output, discards unread buffered input, frees the automatically allocated buffer, and closes the stream",
+      "Rewinds the file pointer to byte 0 and keeps the stream open",
+      "Converts a binary file into a text file before exiting"
+    ],
+    "ans": 1,
+    "exp": "fclose() flushes any unwritten data for the stream, discards unread buffered input, frees the automatically allocated buffer, and closes the stream."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Where is EOF defined and what is its standard value (Check Your Progress 1)?",
+    "options": [
+      "Defined in <stdlib.h> with value 0",
+      "Defined in <stdio.h> with value -1",
+      "Defined in <fcntl.h> with value 255",
+      "Defined in <io.h> with value 1"
+    ],
+    "ans": 1,
+    "exp": "EOF is an end-of-file marker macro defined in <stdio.h> whose standard value is -1."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Which of the following correctly lists the four categories of buffered file I/O functions covered in Section 8.3?",
+    "options": [
+      "Bitwise I/O, Network I/O, Pointer I/O, and Graphics I/O",
+      "Character I/O, String I/O, Formatted I/O, and Block I/O",
+      "Register I/O, Stack I/O, Heap I/O, and Static I/O",
+      "Sequential I/O, Parallel I/O, Recursive I/O, and Union I/O"
+    ],
+    "ans": 1,
+    "exp": "Unit 8 classifies buffered file I/O functions into four categories: Character (getc/putc/fgetc/fputc), String (fgets/fputs), Formatted (fscanf/fprintf), and Block (fread/fwrite)."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In 'int putc(int ch, FILE *stream);', although ch is formally declared as an int, what part of ch is actually written to the file?",
+    "options": [
+      "All 4 bytes of the integer",
+      "Only the low-order byte of ch",
+      "Only the high-order byte of ch",
+      "The decimal digits of ch as ASCII text"
+    ],
+    "ans": 1,
+    "exp": "In putc(int ch, FILE *stream), ch is formally an int, but only its low-order byte is written to the file."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "According to Unit 8 (Section 8.3.1), how do getc() and putc() differ in implementation from fgetc() and fputc()?",
+    "options": [
+      "getc() and putc() work only on binary files, while fgetc() and fputc() work only on text files",
+      "getc() and putc() are defined in <stdio.h> as macros, whereas fgetc() and fputc() are equivalent functions",
+      "getc() and putc() require unbuffered file descriptors",
+      "fgetc() and fputc() do not take a FILE * argument"
+    ],
+    "ans": 1,
+    "exp": "Unit 8 specifies that getc() and putc() are defined as macros in <stdio.h>, whereas fgetc() and fputc() are defined as equivalent functions."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "What does 'int feof(FILE *fp);' return according to Unit 8?",
+    "options": [
+      "EOF (-1) when end-of-file is reached, 0 otherwise",
+      "1 (non-zero) if end-of-file has been reached, or 0 if not",
+      "The total number of bytes remaining in the file",
+      "NULL if end-of-file has been reached"
+    ],
+    "ans": 1,
+    "exp": "feof(FILE *fp) tests for end-of-file and returns 1 (non-zero) if end-of-file has been reached, or 0 otherwise."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "What does 'int fputs(char *str, FILE *stream);' return on success versus on failure?",
+    "options": [
+      "0 on failure, -1 on success",
+      "A non-negative number on success, or EOF if unsuccessful",
+      "The pointer str on success, or NULL on failure",
+      "Always 1 on success and 0 on failure"
+    ],
+    "ans": 1,
+    "exp": "fputs() returns a non-negative integer value when successful, or EOF if an error occurs."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Example 8.2, the program reads lines using 'fgets(str, 80, fp);'. What is the maximum number of characters fgets() can read into str before placing '\\0'?",
+    "options": [
+      "80 characters",
+      "79 characters (num - 1)",
+      "81 characters",
+      "Only until the first space character"
+    ],
+    "ans": 1,
+    "exp": "In fgets(str, num, fp), at most num - 1 characters (here 79) are read, stopping at newline or EOF and leaving room for the '\\0' string terminator."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Example 8.3, \"bank.dat\" contains:\n101 nuj 1200\n102 Raman 1500\n103 Swathi 0\n104 Ajay 1600\n105 Udit 0\nThe program reads (account, name, bal) via fscanf and prints records where (bal == 0). What is output?",
+    "options": [
+      "101 nuj 1200 and 102 Raman 1500",
+      "103 Swathi 0 and 105 Udit 0",
+      "All five records",
+      "No records, because %lf cannot read integer 0"
+    ],
+    "ans": 1,
+    "exp": "Only accounts 103 (Swathi) and 105 (Udit) have bal == 0, so those two records are printed."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Check Your Progress 2, a file contains \"1 5.34 -4E02\". After reading three doubles with fscanf(fp1, \"%lf %lf %lf\", &a, &b, &c);, what does printf(\"%10lf\", c) print?",
+    "options": [
+      "-4.000000",
+      "-40.000000",
+      "-400.000000",
+      "-0.040000"
+    ],
+    "ans": 2,
+    "exp": "Scientific notation -4E02 represents -4 * 10^2 = -400.0, which %lf prints as -400.000000."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "What is the primary advantage of using block I/O functions fread() and fwrite() as stated in Check Your Progress 2?",
+    "options": [
+      "They automatically encrypt binary records",
+      "They read or write a large set of data (such as records or arrays) in one block operation, increasing I/O speed",
+      "They format numbers into human-readable decimal text",
+      "They require no FILE * pointer"
+    ],
+    "ans": 1,
+    "exp": "fread() and fwrite() perform block read/write operations, allowing a large set of data (such as an array of structures) to be transferred at once, improving speed."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "How do random access files differ from sequential access files (Section 8.4)?",
+    "options": [
+      "Sequential files must be binary, while random access files must be text",
+      "Sequential access reads data strictly in order from the start, whereas random access allows positioning the file pointer directly to any location",
+      "Random access files do not support fwrite()",
+      "Sequential access requires lseek() while random access uses getc()"
+    ],
+    "ans": 1,
+    "exp": "Sequential access requires reading through data in order, whereas random access allows jumping to and reading/writing data at any arbitrary position in the file."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In 'int fseek(FILE *fp, long offset, int pos);', what values may the 'offset' argument take?",
+    "options": [
+      "Only positive values",
+      "Only zero or negative values",
+      "Positive, negative, or zero, depending on the desired forward or backward movement from pos",
+      "Only multiples of 512 bytes"
+    ],
+    "ans": 2,
+    "exp": "The offset parameter in fseek() is a long integer that may be positive (forward), negative (backward), or zero relative to the origin pos."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "Which fseek() call is strictly equivalent to calling 'rewind(fp);'?",
+    "options": [
+      "fseek(fp, 0, SEEK_END);",
+      "fseek(fp, 0, SEEK_CUR);",
+      "fseek(fp, 0, SEEK_SET);",
+      "fseek(fp, -1, SEEK_SET);"
+    ],
+    "ans": 2,
+    "exp": "rewind(fp) resets the file position indicator to the beginning of the file, which is equivalent to fseek(fp, 0, SEEK_SET);."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Check Your Progress 3, which statement moves the file pointer back by 2 bytes from the end of the file?",
+    "options": [
+      "fseek(fp, 2L, SEEK_END);",
+      "fseek(fp, -2L, SEEK_END);",
+      "fseek(fp, -2L, SEEK_SET);",
+      "rewind(fp, -2L);"
+    ],
+    "ans": 1,
+    "exp": "To move 2 bytes backward from the end of the file, fseek() uses a negative long offset (-2L) with origin SEEK_END: fseek(fp, -2L, SEEK_END);."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Example 8.5, a file opened in \"r+b\" mode is searched for a matching student record using fread(&st, sizeof(stud), 1, fp). Why must the program call fseek(fp, -sizeof(stud), SEEK_CUR) before overwriting the record with fwrite()?",
+    "options": [
+      "Because fread() always rewinds the file pointer to byte 0",
+      "Because fread() advances the file pointer past the record just read, so it must step backward by one record to overwrite that same record",
+      "Because fwrite() can only write at SEEK_END unless fseek() is called",
+      "Because \"r+b\" mode forbids calling fwrite() after fread() without resetting to the end"
+    ],
+    "ans": 1,
+    "exp": "Reading a record with fread() advances the file pointer to the start of the next record; stepping back by one record size from SEEK_CUR positions it to update the matched record in place."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In unbuffered (low-level UNIX-like) I/O, what is the integer file descriptor also called, and who manages the disk buffers?",
+    "options": [
+      "A FILE pointer; the standard library manages buffers automatically",
+      "A handle; the programmer must provide and maintain all disk buffers manually",
+      "A stream token; the compiler inserts buffers at compile time",
+      "A block pointer; no buffers can exist in RAM"
+    ],
+    "ans": 1,
+    "exp": "Unbuffered I/O routines use integer file descriptors (also called handles) directly as system calls without automatic buffering, so the programmer provides and maintains buffers manually."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "What happens when calling open(\"test.dat\", O_WRONLY, 0) if \"test.dat\" does NOT exist, versus calling creat(\"test.dat\", 0) if \"test.dat\" ALREADY exists?",
+    "options": [
+      "open() creates a new file; creat() fails and returns -1",
+      "open() fails and returns -1 without creating the file; creat() succeeds and truncates the existing file's length to zero",
+      "Both fail and return -1",
+      "open() truncates the file; creat() appends to the end"
+    ],
+    "ans": 1,
+    "exp": "In Unit 8's low-level I/O, open() does not create a nonexistent file (returning -1), whereas creat() creates a new file or truncates an existing file's length to zero without error."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In 'int open(char *filename, int mode, int access);', what are the three mode constants defined in <fcntl.h>, and what is the 'access' parameter used for?",
+    "options": [
+      "SEEK_SET, SEEK_CUR, SEEK_END; access sets the file size limit",
+      "O_RDONLY, O_WRONLY, O_RDWR; access provides UNIX user permissions (and can be set to 0 for compatibility)",
+      "\"r\", \"w\", \"a\"; access specifies text vs binary mode",
+      "EOF, NULL, FCB; access sets the buffer size"
+    ],
+    "ans": 1,
+    "exp": "The mode macros in <fcntl.h> are O_RDONLY, O_WRONLY, and O_RDWR, while access sets UNIX user access permissions and may be set to 0 for compatibility."
+  },
+  {
+    "unit": 8,
+    "topic": "File Handling",
+    "q": "In Example 8.6 (low-level file copy expecting source and destination filenames on the command line), why does the program check 'if (argc != 3)'?",
+    "options": [
+      "Because three files must be copied at once",
+      "Because argc includes the program name in argv[0] plus the source filename (argv[1]) and destination filename (argv[2])",
+      "Because open() requires three integer arguments",
+      "Because main() always receives 3 extra hidden flags"
+    ],
+    "ans": 1,
+    "exp": "Command-line argument count argc counts the program name itself (argv[0]) along with the two expected filenames (argv[1] and argv[2]), totaling 3."
+  }
+]

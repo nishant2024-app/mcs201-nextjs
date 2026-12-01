@@ -1,0 +1,1562 @@
+[
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "Why does Python typically require no variable type declarations like `int count;` before assignment, unlike C?",
+    "options": [
+      "Python uses dynamic typing where type information is attached to objects at runtime rather than variable names",
+      "Python converts every variable into a string internally before storing it in memory",
+      "Python performs static type inference during linking and rejects variables that change type",
+      "Python stores all variables in CPU registers without assigning data types"
+    ],
+    "ans": 0,
+    "exp": "Python is dynamically typed: names are merely references bound to objects, and each object carries its own runtime type, whereas C binds fixed static types to variables at compile time."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "In C, statements are terminated by `;` and blocks are enclosed in `{ }`. How does Python structure equivalent code?",
+    "options": [
+      "By requiring `begin` and `end` keywords around every block",
+      "By using newlines to end statements and consistent indentation after a colon `:` to delimit blocks",
+      "By requiring parentheses around every loop body",
+      "By terminating every line with `:` and indenting only function definitions"
+    ],
+    "ans": 1,
+    "exp": "Python uses line breaks to terminate statements (semicolons are optional for multiple statements on one line) and enforces whitespace indentation following a colon `:` to define block scope."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "Which task is a key reason software teams choose Python over C for rapid application development?",
+    "options": [
+      "Writing bare-metal device drivers with direct hardware register manipulation",
+      "Achieving deterministic real-time interrupt latency under 10 microseconds",
+      "Faster prototyping with concise syntax, built-in high-level collections, and automatic garbage collection",
+      "Eliminating the need for any runtime interpreter or virtual machine on the target host"
+    ],
+    "ans": 2,
+    "exp": "Python excels at rapid prototyping and high-level development due to its expressive syntax, rich standard library, built-in dynamic data structures, and automatic memory management."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "Which statement accurately contrasts pointer arithmetic in C with variable references in Python?",
+    "options": [
+      "Python supports direct pointer arithmetic using `*ptr++` on any list",
+      "C forbids pointers to heap memory, whereas Python exposes raw memory addresses for arithmetic",
+      "Both C and Python allow incrementing memory addresses directly via `&` and `*` operators",
+      "C allows direct pointer arithmetic on memory addresses, whereas Python exposes safe object references without pointer arithmetic"
+    ],
+    "ans": 3,
+    "exp": "C exposes raw memory pointers and pointer arithmetic (risking dangling pointers or buffer overflows), whereas Python abstracts memory behind managed object references."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "What happens when a Python module is executed by standard CPython?",
+    "options": [
+      "Source code is compiled to platform-independent bytecode and executed by the Python Virtual Machine (PVM)",
+      "Source code is directly translated into x86-64 machine instructions without any bytecode step",
+      "Source code is converted into Java `.class` files and run on the JVM",
+      "Source code is transpiled into C++ and compiled with `g++` before each run"
+    ],
+    "ans": 0,
+    "exp": "CPython first compiles `.py` source code into bytecode instructions, which are then interpreted by the C-based Python Virtual Machine (PVM)."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Which limitation applies to Jython compared to standard CPython?",
+    "options": [
+      "Jython cannot import standard Python `.py` modules",
+      "Jython cannot directly load compiled CPython C-extension modules (`.so`/`.pyd`) such as standard C-based NumPy",
+      "Jython does not support object-oriented programming or exception handling",
+      "Jython requires the .NET Common Language Runtime (CLR) to execute"
+    ],
+    "ans": 1,
+    "exp": "Because Jython runs on the Java Virtual Machine (JVM) rather than the CPython C runtime, it seamlessly uses Java libraries but cannot directly execute CPython C-extension binaries."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "How do IronPython and Jython differ in their target execution platforms?",
+    "options": [
+      "IronPython targets the JVM, while Jython targets the .NET CLR",
+      "IronPython targets embedded microcontrollers, while Jython targets web browsers",
+      "IronPython targets Microsoft's .NET CLR, while Jython targets the Java Virtual Machine (JVM)",
+      "Both IronPython and Jython compile Python exclusively to native C binaries"
+    ],
+    "ans": 2,
+    "exp": "IronPython integrates Python with the .NET Framework / Common Language Runtime (CLR), whereas Jython compiles Python to Java bytecode for the JVM."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Which Python implementation uses a Just-In-Time (JIT) compiler to accelerate hot loops in pure Python code?",
+    "options": [
+      "CPython",
+      "Jython",
+      "IronPython",
+      "PyPy"
+    ],
+    "ans": 3,
+    "exp": "PyPy includes a tracing Just-In-Time (JIT) compiler that compiles frequently executed pure-Python code paths to native machine code at runtime."
+  },
+  {
+    "unit": 9,
+    "topic": "Architecture & Terms",
+    "q": "Which sequence correctly orders Python code units from smallest single-file unit to largest structural architecture?",
+    "options": [
+      "Module -> Package -> Library",
+      "Package -> Module -> Variable",
+      "Framework -> Package -> Module",
+      "Library -> Module -> Package"
+    ],
+    "ans": 0,
+    "exp": "A module is a single `.py` file; a package is a directory grouping related modules (with `__init__.py`); a library is a reusable collection of packages/modules."
+  },
+  {
+    "unit": 9,
+    "topic": "Architecture & Terms",
+    "q": "Which statement best distinguishes a Python library (like NumPy) from a web framework (like Django)?",
+    "options": [
+      "A library always contains an HTTP server, whereas a framework only contains math functions",
+      "Your application calls a library's functions when needed, whereas a framework controls the overall flow and calls your handlers",
+      "A library cannot be installed with `pip`, whereas a framework is built into Python",
+      "A library uses classes, whereas a framework forbids classes"
+    ],
+    "ans": 1,
+    "exp": "Frameworks exhibit Inversion of Control (the framework owns the request/execution loop and invokes user-defined views/callbacks), while libraries provide utilities invoked directly by user code."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Why does NumPy require elements of a standard `ndarray` (such as `dtype='int64'`) to be homogeneous?",
+    "options": [
+      "Because Python lists cannot hold integers",
+      "Because NumPy disables indexing on mixed arrays",
+      "To store elements in a contiguous fixed-stride memory block for fast C-level vectorized computation",
+      "To force every array to be immutable after creation"
+    ],
+    "ans": 2,
+    "exp": "Uniform element types let NumPy lay out values contiguously in memory with fixed byte strides, enabling fast vectorized C loops and compact storage."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which Python ecosystem pairing matches a scientific computing library with its primary capability?",
+    "options": [
+      "Pandas — building 3D game physics engines",
+      "SciPy — HTTP routing and HTML template rendering",
+      "Scikit-learn — low-level GPU kernel compilation",
+      "SciPy — scientific algorithms for optimization, integration, linear algebra, and signal processing built atop NumPy"
+    ],
+    "ans": 3,
+    "exp": "SciPy builds on NumPy arrays to supply higher-level scientific and engineering routines including numerical integration, optimization, FFT, statistics, and linear algebra."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which Matplotlib `pyplot` function is specifically used to visualize the frequency distribution of a continuous numeric variable by grouping values into bins?",
+    "options": [
+      "`plt.hist()`",
+      "`plt.scatter()`",
+      "`plt.pie()`",
+      "`plt.bar()`"
+    ],
+    "ans": 0,
+    "exp": "`matplotlib.pyplot.hist()` partitions numeric data into intervals (bins) and plots their frequencies as a histogram."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "In the Python machine learning and deep learning ecosystem, how do Scikit-learn and TensorFlow/Keras typically complement each other?",
+    "options": [
+      "Scikit-learn replaces Python's interpreter, while TensorFlow replaces SQL databases",
+      "Scikit-learn targets classical ML algorithms and preprocessing (`fit`/`predict`), while TensorFlow/Keras target neural networks and tensor computations",
+      "TensorFlow only supports decision trees, while Scikit-learn only supports convolutional neural networks",
+      "Keras is a web server used to host Scikit-learn HTML templates"
+    ],
+    "ans": 1,
+    "exp": "Scikit-learn provides classical ML models (SVM, Decision Trees, K-Means, preprocessing), whereas TensorFlow and its high-level Keras API focus on deep neural networks and automatic differentiation."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Why might a developer choose Flask over Django for a small REST microservice?",
+    "options": [
+      "Flask forces use of a built-in relational ORM and admin interface",
+      "Django does not support HTTP GET or POST requests",
+      "Flask is a minimal micro-framework giving full flexibility to plug in only needed extensions, whereas Django is full-featured/opinionated",
+      "Flask runs natively on the JVM without Python"
+    ],
+    "ans": 2,
+    "exp": "Flask provides minimal core routing and templating so developers choose their own database/auth tools, whereas Django ships batteries-included (ORM, admin, auth, migrations)."
+  },
+  {
+    "unit": 10,
+    "topic": "Mutability",
+    "q": "Which pair consists of ONE immutable type and ONE mutable type in Python?",
+    "options": [
+      "`str` and `frozenset`",
+      "`list` and `dict`",
+      "`tuple` and `set`",
+      "`int` and `tuple`"
+    ],
+    "ans": 2,
+    "exp": "`tuple` is immutable while `set` is mutable. (`str`/`frozenset`/`int` are all immutable; `list`/`dict` are both mutable.)"
+  },
+  {
+    "unit": 10,
+    "topic": "Lists & Tuples",
+    "q": "What is the output of the following code?\n```python\nlst = [10, 20, 30, 40]\nlst[1:3] = [99]\nprint(lst)\n```",
+    "options": [
+      "`[10, 99, 40]`",
+      "`[10, [99], 40]`",
+      "`[10, 99, 30, 40]`",
+      "`TypeError` is raised because slice sizes differ"
+    ],
+    "ans": 0,
+    "exp": "Python list slice assignment replaces the slice `[20, 30]` (indices 1 and 2) with the elements of `[99]`, resizing the list to `[10, 99, 40]`."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries & Sets",
+    "q": "What does `dict((('a', 1), ('b', 2), ('a', 3)))` evaluate to in Python?",
+    "options": [
+      "`{'a': 1, 'b': 2}`",
+      "`{'a': 3, 'b': 2}`",
+      "`[('a', 3), ('b', 2)]`",
+      "`ValueError` due to duplicate key `'a'`"
+    ],
+    "ans": 1,
+    "exp": "`dict()` accepts an iterable of `(key, value)` pairs; later pairs with the same key overwrite earlier values, yielding `{'a': 3, 'b': 2}`."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries & Sets",
+    "q": "Given `a = {1, 2, 3}` and `b = {3, 4}`, what does `a - b` evaluate to?",
+    "options": [
+      "`{3}`",
+      "`{1, 2, 4}`",
+      "`{1, 2}`",
+      "`TypeError`"
+    ],
+    "ans": 2,
+    "exp": "The `-` operator on sets computes set difference: elements present in `a` that are not in `b`, giving `{1, 2}`."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries & Sets",
+    "q": "What happens when you execute the following code?\n```python\nfs = frozenset([1, 2, 3])\nfs.add(4)\n```",
+    "options": [
+      "`fs` becomes `frozenset({1, 2, 3, 4})`",
+      "`fs` remains `{1, 2, 3}` without error",
+      "`TypeError` is raised because `4` is not a set",
+      "`AttributeError` is raised because `frozenset` has no `add` method"
+    ],
+    "ans": 3,
+    "exp": "Because `frozenset` is immutable, mutating methods like `add`, `remove`, and `clear` do not exist on it, raising `AttributeError`."
+  },
+  {
+    "unit": 10,
+    "topic": "Indexing & Slicing",
+    "q": "What does `'MCS-201'[::-2]` evaluate to?",
+    "options": [
+      "`'12SM'`",
+      "`'M-0'`",
+      "`'10SM'`",
+      "`'102-SCM'`"
+    ],
+    "ans": 0,
+    "exp": "Slicing `'MCS-201'` from the end backward with step `-2` picks indices 6 (`'1'`), 4 (`'2'`), 2 (`'S'`), and 0 (`'M'`), producing `'12SM'`."
+  },
+  {
+    "unit": 10,
+    "topic": "Indexing & Slicing",
+    "q": "What is the output of `nums = [0, 1, 2, 3, 4, 5]; print(nums[10:20])`?",
+    "options": [
+      "`IndexError`",
+      "`[]`",
+      "`[5]`",
+      "`None`"
+    ],
+    "ans": 1,
+    "exp": "Unlike single-element indexing, slicing in Python clamps out-of-range bounds gracefully and returns an empty list `[]`."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators",
+    "q": "What are the values of `9 // -2` and `7.0 // 2` in Python 3?",
+    "options": [
+      "`-4` and `3`",
+      "`-4.5` and `3.5`",
+      "`-5` and `3.0`",
+      "`-4` and `3.0`"
+    ],
+    "ans": 2,
+    "exp": "Floor division `//` rounds toward negative infinity (`floor(-4.5) == -5`), and returns a `float` (`3.0`) whenever either operand is a `float`."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators",
+    "q": "What is the output of `print((2 ** 3) ** 2, 2 ** 3 ** 2)`?",
+    "options": [
+      "`64 64`",
+      "`512 512`",
+      "`512 64`",
+      "`64 512`"
+    ],
+    "ans": 3,
+    "exp": "Parentheses force `(2 ** 3) ** 2 = 8 ** 2 = 64`, whereas `**` without parentheses is right-associative: `2 ** (3 ** 2) = 2 ** 9 = 512`."
+  },
+  {
+    "unit": 10,
+    "topic": "Control Statements",
+    "q": "What is printed by the following `while ... else` loop?\n```python\ni = 1\nwhile i < 4:\n    print(i, end='')\n    i += 1\nelse:\n    print('!')\n```",
+    "options": [
+      "`123!`",
+      "`123`",
+      "`1234!`",
+      "`!`"
+    ],
+    "ans": 0,
+    "exp": "The `while` loop prints `1`, `2`, `3`, then `i < 4` becomes `False`, terminating the loop normally without `break`, so the `else` block runs and prints `!`."
+  },
+  {
+    "unit": 10,
+    "topic": "Control Statements",
+    "q": "What is the output of the following code?\n```python\nfor n in range(1, 6):\n    if n % 2 == 0:\n        continue\n    if n == 5:\n        break\n    print(n, end=' ')\nelse:\n    print('END')\n```",
+    "options": [
+      "`1 3 5 END`",
+      "`1 3`",
+      "`1 3 END`",
+      "`1 2 3 4`"
+    ],
+    "ans": 1,
+    "exp": "Even numbers (`2`, `4`) are skipped via `continue`; `1` and `3` print; when `n == 5`, `break` exits the loop early, suppressing the `else` block."
+  },
+  {
+    "unit": 10,
+    "topic": "Lists & Tuples",
+    "q": "What does `t = (1, 2) + (3,)` evaluate to, and why?",
+    "options": [
+      "`(1, 2, 3)` by mutating `t` in place",
+      "`TypeError` because tuples cannot be concatenated",
+      "`(1, 2, 3)` by creating a brand-new tuple object",
+      "`(1, 2, (3,))`"
+    ],
+    "ans": 2,
+    "exp": "Tuples are immutable, so `+` creates and returns a new tuple `(1, 2, 3)` combining elements from both tuples."
+  },
+  {
+    "unit": 10,
+    "topic": "Comprehensions",
+    "q": "What does the set comprehension `{x % 3 for x in range(7)}` evaluate to?",
+    "options": [
+      "`[0, 1, 2, 0, 1, 2, 0]`",
+      "`{0: 6, 1: 4, 2: 5}`",
+      "`SyntaxError`",
+      "`{0, 1, 2}`"
+    ],
+    "ans": 3,
+    "exp": "Braces `{expr for ...}` without a colon produce a `set`, automatically deduplicating the remainders modulo 3 into `{0, 1, 2}`."
+  },
+  {
+    "unit": 10,
+    "topic": "Comprehensions",
+    "q": "What does `{k: k * k for k in [1, 2, 3] if k != 2}` evaluate to?",
+    "options": [
+      "`{1: 1, 3: 9}`",
+      "`{1: 1, 2: 4, 3: 9}`",
+      "`[1, 9]`",
+      "`{1, 9}`"
+    ],
+    "ans": 0,
+    "exp": "This dictionary comprehension skips `k == 2` due to the `if` filter and maps each remaining key `k` to `k * k`, yielding `{1: 1, 3: 9}`."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries & Sets",
+    "q": "Which expression merges two dictionaries `d1 = {'a': 1}` and `d2 = {'b': 2}` into a NEW dictionary in Python 3.9+ without modifying `d1`?",
+    "options": [
+      "`d1.update(d2)`",
+      "`d1 | d2`",
+      "`d1 + d2`",
+      "`d1 & d2`"
+    ],
+    "ans": 1,
+    "exp": "In Python 3.9+, `d1 | d2` returns a new merged dictionary without mutating `d1`, whereas `d1.update(d2)` mutates `d1` in place and returns `None`."
+  },
+  {
+    "unit": 11,
+    "topic": "Function Arguments",
+    "q": "What is the output of the following code?\n```python\ndef total(x, *args):\n    return x + sum(args)\nprint(total(10, 5, 15))\n```",
+    "options": [
+      "`30`",
+      "`20`",
+      "`(10, 5, 15)`",
+      "`TypeError`"
+    ],
+    "ans": 0,
+    "exp": "`x` binds to `10` and `args` packs the remaining positional arguments into `(5, 15)`; `10 + sum((5, 15))` returns `30`."
+  },
+  {
+    "unit": 11,
+    "topic": "Function Arguments",
+    "q": "What is the output of calling `info(b=20, a=5)` on:\n```python\ndef info(a, b=10, c=1):\n    return a * b + c\n```",
+    "options": [
+      "`21`",
+      "`101`",
+      "`110`",
+      "`TypeError` because `a` was passed as a keyword argument"
+    ],
+    "ans": 1,
+    "exp": "Keyword arguments match parameters by name regardless of order (`a=5`, `b=20`), while `c` takes its default `1`, giving `5 * 20 + 1 = 101`."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "Which limitation applies to a Python `lambda` expression compared to a `def` function?",
+    "options": [
+      "A `lambda` cannot accept default parameter values",
+      "A `lambda` cannot be passed as an argument to `sorted()`",
+      "A `lambda` body may contain only a single expression and cannot contain statements like `return` or `while`",
+      "A `lambda` can accept at most one parameter"
+    ],
+    "ans": 2,
+    "exp": "`lambda` creates an anonymous single-expression function; it supports multiple parameters and defaults, but forbids statements such as `return`, `for`, or assignment."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "What does `list(filter(lambda s: len(s) > 2, ['hi', 'cat', 'a', 'code']))` return?",
+    "options": [
+      "`[False, True, False, True]`",
+      "`['hi', 'a']`",
+      "`[3, 4]`",
+      "`['cat', 'code']`"
+    ],
+    "ans": 3,
+    "exp": "`filter()` retains only the original elements for which the predicate `len(s) > 2` returns `True`, producing `['cat', 'code']`."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "What is the output of `list(map(pow, [2, 3, 4], [3, 2, 1]))`?",
+    "options": [
+      "`[8, 9, 4]`",
+      "`[6, 6, 4]`",
+      "`[(2, 3), (3, 2), (4, 1)]`",
+      "`TypeError`"
+    ],
+    "ans": 0,
+    "exp": "`map(pow, ...)` pairs elements from both lists and evaluates `pow(2, 3)=8`, `pow(3, 2)=9`, and `pow(4, 1)=4`."
+  },
+  {
+    "unit": 11,
+    "topic": "Scope & Global",
+    "q": "What is printed by the following code?\n```python\ncount = 10\ndef inc():\n    global count\n    count += 5\ninc()\nprint(count)\n```",
+    "options": [
+      "`10`",
+      "`15`",
+      "`UnboundLocalError`",
+      "`5`"
+    ],
+    "ans": 1,
+    "exp": "Declaring `global count` tells Python to read and rebind the module-level `count` rather than treating it as an uninitialized local variable, updating it to `15`."
+  },
+  {
+    "unit": 11,
+    "topic": "File Open Modes",
+    "q": "What happens if `report.txt` ALREADY exists and you run `open('report.txt', 'x')`?",
+    "options": [
+      "The file is overwritten from byte 0",
+      "New writes are appended to the end of `report.txt`",
+      "`FileExistsError` is raised",
+      "The file is opened in read-only mode"
+    ],
+    "ans": 2,
+    "exp": "Mode `'x'` stands for exclusive creation: it creates a new file and fails with `FileExistsError` if the file already exists."
+  },
+  {
+    "unit": 11,
+    "topic": "File Open Modes",
+    "q": "When opening an image file in `'rb'` mode and calling `data = f.read(4)`, what type is `data`?",
+    "options": [
+      "`str`",
+      "`list`",
+      "`bytearray`",
+      "`bytes`"
+    ],
+    "ans": 3,
+    "exp": "Binary read mode (`'rb'`) returns raw `bytes` objects without performing text decoding or newline translation."
+  },
+  {
+    "unit": 11,
+    "topic": "Context Managers",
+    "q": "What is the value of `f.closed` immediately after a `with open('data.txt', 'w') as f:` block finishes (even if an exception occurs inside)?",
+    "options": [
+      "`True`",
+      "`False`",
+      "`None`",
+      "`AttributeError` because `f` is deleted on exit"
+    ],
+    "ans": 0,
+    "exp": "The `with` context manager guarantees `f.close()` is called upon exiting the block (normally or via exception), setting `f.closed` to `True`."
+  },
+  {
+    "unit": 11,
+    "topic": "Reading Files",
+    "q": "Suppose `sample.txt` contains `'Line1\n\nLine3'`. What does `f.readline()` return on the second call when reading the blank middle line?",
+    "options": [
+      "`''` (empty string)",
+      "`'\\n'` (newline string)",
+      "`None`",
+      "`'Line3'`"
+    ],
+    "ans": 1,
+    "exp": "An empty line in a text file still contains its trailing `'\\n'`; `readline()` returns `''` only when true end-of-file (EOF) is reached."
+  },
+  {
+    "unit": 11,
+    "topic": "File Pointer",
+    "q": "After writing `'Hello'` using `with open('out.txt', 'w+') as f: f.write('Hello')`, what must you call before `f.read()` will return `'Hello'`?",
+    "options": [
+      "`f.flush()` only",
+      "`f.tell()`",
+      "`f.seek(0)`",
+      "`f.readline()`"
+    ],
+    "ans": 2,
+    "exp": "Writing advances the file pointer to the end of `'Hello'`; calling `f.seek(0)` rewinds the cursor back to byte 0 so `f.read()` reads from the start."
+  },
+  {
+    "unit": 11,
+    "topic": "File Pointer",
+    "q": "In binary mode `'rb'`, a file contains `'ABCDEF'`. After `f.read(2)`, what does `f.tell()` return?",
+    "options": [
+      "`0`",
+      "`1`",
+      "`4`",
+      "`2`"
+    ],
+    "ans": 3,
+    "exp": "`f.tell()` returns the current byte offset of the file pointer from the beginning; after reading 2 bytes (`b'AB'`), the offset is `2`."
+  },
+  {
+    "unit": 11,
+    "topic": "os & shutil",
+    "q": "What happens if you call `os.path.getsize('missing.txt')` or `os.remove('missing.txt')` when `'missing.txt'` does not exist?",
+    "options": [
+      "`FileNotFoundError` is raised",
+      "`0` and `False` are returned respectively",
+      "`None` is returned by both",
+      "An empty file `'missing.txt'` is created"
+    ],
+    "ans": 0,
+    "exp": "Both `os.path.getsize()` and `os.remove()` require the target path to exist and raise `FileNotFoundError` otherwise."
+  },
+  {
+    "unit": 11,
+    "topic": "os & shutil",
+    "q": "What is the key difference between `shutil.copy('a.txt', 'b.txt')` and `shutil.copy2('a.txt', 'b.txt')`?",
+    "options": [
+      "`shutil.copy` deletes `'a.txt'`, whereas `shutil.copy2` keeps it",
+      "`shutil.copy2` attempts to preserve all file metadata (such as modification timestamps), whereas `shutil.copy` copies data and permissions only",
+      "`shutil.copy` works on directories recursively, whereas `shutil.copy2` works only on files",
+      "There is no difference; `copy2` is an alias for `copy`"
+    ],
+    "ans": 1,
+    "exp": "`shutil.copy()` copies file contents and permission bits, whereas `shutil.copy2()` additionally tries to preserve metadata like modification/access timestamps."
+  },
+  {
+    "unit": 11,
+    "topic": "Word Frequency",
+    "q": "When computing word frequencies from a text file, why should `sorted(freq.items(), key=lambda item: item[1], reverse=True)` be used instead of `sorted(freq)`?",
+    "options": [
+      "`sorted(freq)` raises `TypeError` on dictionaries",
+      "`sorted(freq)` removes duplicate counts from the dictionary",
+      "`sorted(freq)` only returns keys sorted alphabetically, whereas sorting `freq.items()` with `key=lambda item: item[1]` orders `(word, count)` pairs by descending frequency",
+      "`sorted(freq)` sorts values in place without returning a list"
+    ],
+    "ans": 2,
+    "exp": "Iterating over a dictionary yields only keys, so `sorted(freq)` sorts words alphabetically; `sorted(freq.items(), key=lambda x: x[1], reverse=True)` ranks `(word, count)` pairs by count."
+  },
+  {
+    "unit": 12,
+    "topic": "Importing Modules",
+    "q": "In Python, which dictionary caches already-imported module objects so subsequent `import` statements reuse them instead of re-executing the file?",
+    "options": [
+      "`sys.modules`",
+      "`sys.path`",
+      "`os.environ`",
+      "`__all__`"
+    ],
+    "ans": 0,
+    "exp": "`sys.modules` maps module names to loaded module objects; Python checks `sys.modules` before searching disk or executing a module again."
+  },
+  {
+    "unit": 12,
+    "topic": "Importing Modules",
+    "q": "What is the advantage of `import datetime` over `from datetime import date` when a large file already defines a local variable named `date`?",
+    "options": [
+      "`import datetime` runs twice as fast at runtime",
+      "Accessing `datetime.date` keeps the module namespace separate and avoids overwriting or shadowing the local `date` variable",
+      "`from datetime import date` cannot import classes",
+      "`import datetime` automatically imports all third-party packages"
+    ],
+    "ans": 1,
+    "exp": "Module-qualified imports (`import datetime`) avoid name collisions in the caller's namespace, keeping `datetime.date` distinct from any local `date`."
+  },
+  {
+    "unit": 12,
+    "topic": "__pycache__",
+    "q": "Which statement accurately describes `.pyc` files inside `__pycache__`?",
+    "options": [
+      "They are human-readable Python source backups created by `git`",
+      "They contain native x86 machine code compiled by GCC",
+      "They store compiled Python bytecode with source timestamp/size headers to skip recompilation on future imports",
+      "They are required for Python to run; deleting `__pycache__` permanently breaks the program"
+    ],
+    "ans": 2,
+    "exp": "`.pyc` files cache compiled bytecode alongside metadata (magic number, timestamp/size) so Python can skip re-parsing unchanged `.py` files on import."
+  },
+  {
+    "unit": 12,
+    "topic": "Module Search Path",
+    "q": "On Windows versus Linux/macOS, what separator character is used between multiple directories in the `PYTHONPATH` environment variable?",
+    "options": [
+      "Comma `,` on both Windows and Linux",
+      "Forward slash `/` on Windows and backslash `\\` on Linux",
+      "Space `' '` on both Windows and Linux",
+      "Semicolon `;` on Windows and colon `:` on Linux/macOS"
+    ],
+    "ans": 3,
+    "exp": "Like `PATH`, `PYTHONPATH` separates directory entries with `;` on Windows and `:` on POSIX systems (Linux/macOS)."
+  },
+  {
+    "unit": 12,
+    "topic": "Module Search Path",
+    "q": "Where in `sys.path` are directories listed in `PYTHONPATH` placed relative to the script's directory and standard library directories?",
+    "options": [
+      "After the script directory (`sys.path[0]`) and before the standard library / site-packages directories",
+      "At the very end, after `site-packages`",
+      "Before built-in C modules like `sys`",
+      "`PYTHONPATH` replaces the entire `sys.path` list"
+    ],
+    "ans": 0,
+    "exp": "Python populates `sys.path` with: (1) the script/current directory, (2) directories from `PYTHONPATH`, and (3) standard library and `site-packages` directories."
+  },
+  {
+    "unit": 12,
+    "topic": "__name__ & __main__",
+    "q": "Suppose `calc.py` contains:\n```python\ndef add(a, b): return a + b\nif __name__ == '__main__':\n    print(add(2, 3))\n```\nWhat happens when `app.py` executes `import calc; print(calc.add(4, 5))`?",
+    "options": [
+      "Prints `5` then `9`",
+      "Prints `9` only",
+      "Prints `5` only",
+      "Raises `NameError` because `__main__` is undefined inside `calc.py`"
+    ],
+    "ans": 1,
+    "exp": "When `calc.py` is imported, its `__name__` is `'calc'`, not `'__main__'`, so `print(add(2, 3))` is skipped and only `9` is printed."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "Suppose `mypkg/__init__.py` contains `print('Init')`. How many times is `'Init'` printed if `main.py` executes `import mypkg.a` followed by `import mypkg.b`?",
+    "options": [
+      "Zero times",
+      "Twice",
+      "Once",
+      "Three times"
+    ],
+    "ans": 2,
+    "exp": "Importing `mypkg.a` initializes `mypkg` (running `__init__.py` once and caching `mypkg` in `sys.modules`); importing `mypkg.b` reuses the cached package."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "In `utils.py`, `__all__ = ['pub_fn']` and `def priv_fn(): return 42` are defined. What happens when a caller runs `from utils import priv_fn`?",
+    "options": [
+      "`ImportError` is raised because `priv_fn` is omitted from `__all__`",
+      "`SyntaxError` is raised",
+      "`priv_fn` is imported as `None`",
+      "`priv_fn` is imported normally, because `__all__` only restricts `from utils import *`"
+    ],
+    "ans": 3,
+    "exp": "`__all__` governs wildcard imports (`from module import *`); explicit imports like `from utils import priv_fn` still succeed."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: os",
+    "q": "What does `os.path.splitext('/docs/notes.tar.gz')` return?",
+    "options": [
+      "`('/docs/notes.tar', '.gz')`",
+      "`('/docs/notes', '.tar.gz')`",
+      "`('/docs', 'notes.tar.gz')`",
+      "`['docs', 'notes', 'tar', 'gz']`"
+    ],
+    "ans": 0,
+    "exp": "`os.path.splitext()` splits a path on the last dot into `(root, ext)`, returning `('/docs/notes.tar', '.gz')`."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: os",
+    "q": "What does `os.path.split('/home/user/report.pdf')` return?",
+    "options": [
+      "`['home', 'user', 'report.pdf']`",
+      "`('/home/user', 'report.pdf')`",
+      "`('/home/user/report', '.pdf')`",
+      "`('/home', 'user/report.pdf')`"
+    ],
+    "ans": 1,
+    "exp": "`os.path.split()` returns a 2-tuple `(head, tail)` separating the directory portion from the final path component."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: sys",
+    "q": "Which `sys` attribute identifies the host operating system platform string (such as `'win32'`, `'linux'`, or `'darwin'`)?",
+    "options": [
+      "`sys.os_name`",
+      "`sys.version`",
+      "`sys.platform`",
+      "`sys.executable`"
+    ],
+    "ans": 2,
+    "exp": "`sys.platform` returns a string identifying the OS platform (`'win32'` on Windows, `'linux'` on Linux, `'darwin'` on macOS)."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "What are the values returned by `math.trunc(-3.8)` and `math.fabs(-5)` respectively?",
+    "options": [
+      "`-4` and `-5`",
+      "`-4` and `5`",
+      "`-3` and `5`",
+      "`-3` and `5.0`"
+    ],
+    "ans": 3,
+    "exp": "`math.trunc(-3.8)` drops the fractional part toward zero returning integer `-3`, while `math.fabs(-5)` always returns a `float` (`5.0`)."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: random",
+    "q": "Which `random` function selects a random element from a non-empty sequence `['red', 'green', 'blue']`?",
+    "options": [
+      "`random.choice(['red', 'green', 'blue'])`",
+      "`random.randint(['red', 'green', 'blue'])`",
+      "`random.uniform(['red', 'green', 'blue'])`",
+      "`random.random(['red', 'green', 'blue'])`"
+    ],
+    "ans": 0,
+    "exp": "`random.choice(seq)` returns a single randomly chosen element from a non-empty sequence."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: random",
+    "q": "What is the key difference between `random.sample(pop, k=3)` and `random.choices(pop, k=3)`?",
+    "options": [
+      "`sample` works only on strings, while `choices` works only on numbers",
+      "`sample` picks `k` elements WITHOUT replacement, while `choices` picks `k` elements WITH replacement",
+      "`sample` modifies `pop` in place, while `choices` returns a generator",
+      "`sample` requires `k == 1`, while `choices` requires `k > 1`"
+    ],
+    "ans": 1,
+    "exp": "`random.sample()` performs sampling without replacement (no repeated indices), whereas `random.choices()` performs sampling with replacement."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: statistics",
+    "q": "What does `statistics.median_high([10, 2, 30, 4])` return?",
+    "options": [
+      "`7.0`",
+      "`4`",
+      "`10`",
+      "`30`"
+    ],
+    "ans": 2,
+    "exp": "Sorted values are `[2, 4, 10, 30]`. For an even-length dataset, `median_high()` returns the larger of the two middle values (`10`), whereas `median()` averages them (`7.0`)."
+  },
+  {
+    "unit": 13,
+    "topic": "Classes & Objects",
+    "q": "In a Python class method `def move(self, dx):`, is `self` a reserved keyword in Python?",
+    "options": [
+      "No; `self` is a strong naming convention, and Python passes the instance as the first positional argument automatically",
+      "Yes; using any name other than `self` raises a `SyntaxError`",
+      "Yes; `self` is a global variable shared across all instances",
+      "No; `self` is optional and Python injects `this` automatically if omitted"
+    ],
+    "ans": 0,
+    "exp": "`self` is not a Python keyword—it is a universal convention for the first parameter of instance methods, which automatically receives the bound instance."
+  },
+  {
+    "unit": 13,
+    "topic": "Instance vs Class Variables",
+    "q": "What is the output of the following code?\n```python\nclass Tag:\n    items = []\n    def __init__(self, x):\n        self.items.append(x)\nt1 = Tag('a')\nt2 = Tag('b')\nprint(t1.items, len(Tag.items))\n```",
+    "options": [
+      "`['a'] 0`",
+      "`['a', 'b'] 2`",
+      "`['a'] 2`",
+      "`AttributeError`"
+    ],
+    "ans": 1,
+    "exp": "`items` is a mutable class-level list shared by all instances; `self.items.append(x)` mutates `Tag.items` in place, so both `t1.items` and `Tag.items` contain `['a', 'b']`."
+  },
+  {
+    "unit": 13,
+    "topic": "Class & Static Methods",
+    "q": "Which decorator is best suited for an alternative constructor like `Employee.from_csv('101,Asha')` that should return an instance of a subclass if called on that subclass?",
+    "options": [
+      "`@staticmethod`",
+      "`@property`",
+      "`@classmethod`",
+      "No decorator is needed"
+    ],
+    "ans": 2,
+    "exp": "`@classmethod` receives `cls` as its first argument, so calling `Manager.from_csv(...)` binds `cls` to `Manager` and constructs a `Manager` instance."
+  },
+  {
+    "unit": 13,
+    "topic": "Class & Static Methods",
+    "q": "What happens when a `@staticmethod` `Validator.is_positive(n)` is invoked via an instance `v.is_positive(5)`?",
+    "options": [
+      "Python passes `v` as `n`, raising `TypeError`",
+      "Python passes `Validator` as the first argument",
+      "Calling a `@staticmethod` on an instance raises `TypeError`",
+      "Python passes only `5` (neither `self` nor `cls` is injected) and it runs normally"
+    ],
+    "ans": 3,
+    "exp": "A `@staticmethod` behaves like a plain function namespaced inside a class: whether called on the class or an instance, no implicit `self` or `cls` argument is passed."
+  },
+  {
+    "unit": 13,
+    "topic": "super() & Inheritance",
+    "q": "What is printed by the following code?\n```python\nclass A:\n    def greet(self): return 'A'\nclass B(A):\n    def greet(self): return 'B-' + super().greet()\nclass C(B):\n    pass\nprint(C().greet())\n```",
+    "options": [
+      "`B-A`",
+      "`A`",
+      "`C-B-A`",
+      "`AttributeError`"
+    ],
+    "ans": 0,
+    "exp": "`C` inherits `greet` from `B`; inside `B.greet`, `super().greet()` delegates up the MRO to `A.greet()`, returning `'B-A'`."
+  },
+  {
+    "unit": 13,
+    "topic": "MRO (Method Resolution Order)",
+    "q": "Given `class X: pass`, `class Y: pass`, `class P(X): pass`, `class Q(Y, P): pass`, what is `[c.__name__ for c in Q.mro()]`?",
+    "options": [
+      "`['Q', 'P', 'X', 'Y', 'object']`",
+      "`['Q', 'Y', 'P', 'X', 'object']`",
+      "`['Q', 'Y', 'X', 'P', 'object']`",
+      "`['Q', 'X', 'Y', 'P', 'object']`"
+    ],
+    "ans": 1,
+    "exp": "By C3 linearization, `Q` searches its first base `Y`, then its second base `P` followed by `P`'s ancestor `X`, and finally `object`: `['Q', 'Y', 'P', 'X', 'object']`."
+  },
+  {
+    "unit": 13,
+    "topic": "MRO (Method Resolution Order)",
+    "q": "In diamond inheritance `class D(B, C):` where both `B(A)` and `C(A)` inherit from `A`, why does `super()` inside `B` sometimes call `C`'s method before `A`'s?",
+    "options": [
+      "Because `super()` randomly chooses a sibling class",
+      "Because Python reverses base class order at runtime",
+      "Because `super()` follows the next class in the runtime instance's MRO (`D -> B -> C -> A`), not strictly `B`'s direct parent",
+      "Because `B` must inherit directly from `C`"
+    ],
+    "ans": 2,
+    "exp": "In Python 3, `super()` resolves to the next class in `type(self).__mro__` after the current class, enabling cooperative multiple inheritance where `A` runs only once."
+  },
+  {
+    "unit": 13,
+    "topic": "Dunder Methods & Operator Overloading",
+    "q": "What is the output of the following code?\n```python\nclass Bag:\n    def __init__(self, items):\n        self.items = items\n    def __len__(self):\n        return len(self.items)\nb = Bag([10, 20, 30])\nprint(len(b), bool(b))\n```",
+    "options": [
+      "`3 False`",
+      "`0 True`",
+      "`TypeError`",
+      "`3 True`"
+    ],
+    "ans": 3,
+    "exp": "`len(b)` invokes `b.__len__()` returning `3`. When `__bool__` is not defined, `bool(b)` falls back to `len(b) != 0`, which is `True`."
+  },
+  {
+    "unit": 13,
+    "topic": "Dunder Methods & Operator Overloading",
+    "q": "If `class Point:` does NOT override `__eq__`, what does `Point(1, 2) == Point(1, 2)` evaluate to?",
+    "options": [
+      "`False`, because `object.__eq__` compares object identity (`is`) by default",
+      "`True`, because Python compares `__dict__` attributes automatically",
+      "`TypeError`",
+      "`None`"
+    ],
+    "ans": 0,
+    "exp": "Without a custom `__eq__`, classes inherit `object.__eq__`, which checks identity (`self is other`), so two distinct instances compare unequal (`False`)."
+  },
+  {
+    "unit": 13,
+    "topic": "Dunder Methods & Operator Overloading",
+    "q": "What happens if `__str__(self)` in a custom class returns an integer `123` instead of a string and you call `str(obj)`?",
+    "options": [
+      "Python automatically converts `123` to `'123'`",
+      "`TypeError` is raised because `__str__` must return a `str`",
+      "`123` is printed without error",
+      "`ValueError` is raised"
+    ],
+    "ans": 1,
+    "exp": "Python strictly requires `__str__` (and `__repr__`) to return a `str` object; returning an `int` causes `str(obj)` to raise `TypeError`."
+  },
+  {
+    "unit": 13,
+    "topic": "Dunder Methods & Operator Overloading",
+    "q": "In well-designed operator overloading for `v3 = v1 + v2` (`__add__`), what should `v1.__add__(v2)` avoid doing?",
+    "options": [
+      "Returning a new instance of the class",
+      "Checking `isinstance(other, ...)`",
+      "Mutating `self` in place instead of returning a new combined object",
+      "Returning `NotImplemented` for incompatible types"
+    ],
+    "ans": 2,
+    "exp": "Binary `+` (`__add__`) should leave both operands unchanged and return a new object; in-place mutation belongs to `+=` (`__iadd__`)."
+  },
+  {
+    "unit": 13,
+    "topic": "Duck Typing",
+    "q": "Which code snippet best exemplifies Python's duck typing philosophy?",
+    "options": [
+      "`if type(x) is FileWriter: x.write('hi')`",
+      "`assert issubclass(type(x), BaseWriter); x.write('hi')`",
+      "`if isinstance(x, (FileWriter, SocketWriter)): x.write('hi')`",
+      "`def save(dest): dest.write('hi')  # works for any object with a .write() method`"
+    ],
+    "ans": 3,
+    "exp": "Duck typing relies on an object's supported methods/behavior (`dest.write(...)`) rather than enforcing inheritance from a specific base class."
+  },
+  {
+    "unit": 13,
+    "topic": "Method Overriding vs Overloading",
+    "q": "How can a Python developer achieve compile-time-like method overloading behavior (e.g., `area(r)` for a circle and `area(l, w)` for a rectangle) inside a single class?",
+    "options": [
+      "By using default parameter values (e.g., `def area(self, a, b=None):`) or `*args` and branching on provided arguments",
+      "By defining two separate `def area(...)` methods with different parameter counts inside the class",
+      "By placing `@overload_method` without any implementation body",
+      "Python classes cannot accept optional arguments in methods"
+    ],
+    "ans": 0,
+    "exp": "Defining two methods with the same name in a Python class overwrites the first; instead, Python uses default arguments (`b=None`) or `*args` inside one method."
+  },
+  {
+    "unit": 13,
+    "topic": "Method Overriding vs Overloading",
+    "q": "Which statement accurately contrasts method overriding and method overloading?",
+    "options": [
+      "Overriding happens in the same class, while overloading happens across parent-child classes",
+      "Overriding redefines an inherited parent method in a subclass with the same name; classic overloading defines multiple methods of the same name with different parameter signatures",
+      "Python natively supports multiple-signature overloading in a class body, but forbids overriding",
+      "Overriding requires `@staticmethod`, while overloading requires `@classmethod`"
+    ],
+    "ans": 1,
+    "exp": "Method overriding occurs when a subclass provides its own implementation of a parent method; traditional signature-based overloading is not native in Python class bodies."
+  },
+  {
+    "unit": 13,
+    "topic": "Constructors (__init__)",
+    "q": "What happens if `__init__(self)` inside a class attempts to execute `return self`?",
+    "options": [
+      "Object creation succeeds and returns `self`",
+      "Python ignores the return value silently",
+      "`TypeError` is raised because `__init__` must return `None`",
+      "`SyntaxError` is raised at compile time"
+    ],
+    "ans": 2,
+    "exp": "`__init__` initializes an already-created instance and must implicitly or explicitly return `None`; returning anything else raises `TypeError`."
+  },
+  {
+    "unit": 14,
+    "topic": "Exception Hierarchy",
+    "q": "Which built-in class is a direct subclass of `BaseException` rather than `Exception`?",
+    "options": [
+      "`KeyboardInterrupt`",
+      "`ValueError`",
+      "`FileNotFoundError`",
+      "`ZeroDivisionError`"
+    ],
+    "ans": 0,
+    "exp": "`KeyboardInterrupt` and `SystemExit` inherit directly from `BaseException` so that routine `except Exception:` blocks do not accidentally swallow termination signals."
+  },
+  {
+    "unit": 14,
+    "topic": "Built-in Exceptions",
+    "q": "Which exception is raised by `float('twelve')` in Python?",
+    "options": [
+      "`TypeError`",
+      "`ValueError`",
+      "`NameError`",
+      "`ArithmeticError`"
+    ],
+    "ans": 1,
+    "exp": "Passing a `str` has the right type for `float()`, but `'twelve'` is an invalid numeric value, raising `ValueError`."
+  },
+  {
+    "unit": 14,
+    "topic": "Built-in Exceptions",
+    "q": "Which exception is raised when attempting `len(3.14)` or `'age: ' + 20`?",
+    "options": [
+      "`ValueError`",
+      "`IndexError`",
+      "`TypeError`",
+      "`AttributeError`"
+    ],
+    "ans": 2,
+    "exp": "Applying an operation or function (`len()`, `+`) to an object of an unsupported type raises `TypeError`."
+  },
+  {
+    "unit": 14,
+    "topic": "Built-in Exceptions",
+    "q": "Which pair of operations raises `(IndexError, KeyError)` respectively?",
+    "options": [
+      "`[1, 2][0]` and `{'a': 1}.get('b')`",
+      "`{'a': 1}['b']` and `[1, 2][5]`",
+      "`int('x')` and `1 / 0`",
+      "`(10, 20)[2]` and `{'a': 1}.pop('b')`"
+    ],
+    "ans": 3,
+    "exp": "`(10, 20)[2]` accesses an out-of-range sequence index (`IndexError`), and `{'a': 1}.pop('b')` without a default removes a missing key (`KeyError`)."
+  },
+  {
+    "unit": 14,
+    "topic": "Built-in Exceptions",
+    "q": "`FileNotFoundError` is a subclass of which built-in exception class?",
+    "options": [
+      "`OSError`",
+      "`LookupError`",
+      "`ValueError`",
+      "`ArithmeticError`"
+    ],
+    "ans": 0,
+    "exp": "`FileNotFoundError` (along with `PermissionError` and `FileExistsError`) is a subclass of `OSError`."
+  },
+  {
+    "unit": 14,
+    "topic": "try / except / else / finally",
+    "q": "What is the output of the following code?\n```python\ntry:\n    res = 10 // 0\nexcept ZeroDivisionError:\n    print('E', end='')\nelse:\n    print('L', end='')\nfinally:\n    print('F')\n```",
+    "options": [
+      "`ELF`",
+      "`EF`",
+      "`LF`",
+      "`F`"
+    ],
+    "ans": 1,
+    "exp": "`ZeroDivisionError` is caught by `except` (printing `E`), `else` is skipped because an exception occurred, and `finally` always runs (printing `F`)."
+  },
+  {
+    "unit": 14,
+    "topic": "try / except / else / finally",
+    "q": "What is printed by the following code?\n```python\ntry:\n    val = int('42')\nexcept ValueError:\n    print('V', end='')\nelse:\n    print('O', end='')\nfinally:\n    print('F')\n```",
+    "options": [
+      "`VF`",
+      "`F`",
+      "`OF`",
+      "`VOF`"
+    ],
+    "ans": 2,
+    "exp": "`int('42')` succeeds without exception, so `except` is skipped, `else` executes (`O`), and `finally` executes (`F`), producing `OF`."
+  },
+  {
+    "unit": 14,
+    "topic": "Multiple except Clauses",
+    "q": "Why should `except FileNotFoundError:` always appear BEFORE `except OSError:` when both appear in the same `try` statement?",
+    "options": [
+      "Python requires alphabetical order of exception names",
+      "Putting `OSError` first causes a `SyntaxError`",
+      "`OSError` only catches network errors unless placed second",
+      "`FileNotFoundError` inherits from `OSError`, so placing `OSError` first would match first and make `except FileNotFoundError:` unreachable"
+    ],
+    "ans": 3,
+    "exp": "Python checks `except` clauses top-to-bottom and runs the first matching handler; a superclass handler listed first shadows all its subclasses below it."
+  },
+  {
+    "unit": 14,
+    "topic": "try / except / else / finally",
+    "q": "What is the output of the following code?\n```python\ndef check():\n    try:\n        return 'try'\n    finally:\n        print('cleanup', end=' ')\nprint(check())\n```",
+    "options": [
+      "`cleanup try`",
+      "`try cleanup`",
+      "`try`",
+      "`cleanup None`"
+    ],
+    "ans": 0,
+    "exp": "Before `return 'try'` completes returning from `check()`, `finally` runs and prints `'cleanup '`, and then `'try'` is returned and printed."
+  },
+  {
+    "unit": 14,
+    "topic": "raise Statement",
+    "q": "What happens when a function catches an error, logs it, and executes a bare `raise` inside the `except` block?",
+    "options": [
+      "It raises `RuntimeError('No active exception')`",
+      "It re-raises the exact active exception instance while preserving its original traceback",
+      "It converts the exception into `Exception` and discards the message",
+      "It silently suppresses the exception"
+    ],
+    "ans": 1,
+    "exp": "A bare `raise` inside an `except` block re-raises the currently handled exception with its original type, message, and traceback intact."
+  },
+  {
+    "unit": 14,
+    "topic": "raise Statement",
+    "q": "What is the purpose of explicit exception chaining using `raise DataError('load failed') from err`?",
+    "options": [
+      "It hides `err` completely from the traceback",
+      "It converts `DataError` into a `Warning`",
+      "It raises `DataError` while linking `err` as its `__cause__` so both the domain error and root cause appear in the traceback",
+      "It retries the `try` block automatically"
+    ],
+    "ans": 2,
+    "exp": "`raise NewErr from orig` sets `NewErr.__cause__ = orig`, preserving the underlying low-level cause while exposing a clear higher-level exception."
+  },
+  {
+    "unit": 14,
+    "topic": "Custom Exceptions",
+    "q": "What is the output of the following code?\n```python\nclass BalanceError(Exception):\n    def __init__(self, balance):\n        self.balance = balance\n        super().__init__(f'Low: {balance}')\ntry:\n    raise BalanceError(50)\nexcept Exception as e:\n    print(e.balance, str(e))\n```",
+    "options": [
+      "`50 50`",
+      "`TypeError` because `Exception` takes no arguments",
+      "`AttributeError` because `e` is caught as `Exception`",
+      "`50 Low: 50`"
+    ],
+    "ans": 3,
+    "exp": "The raised `BalanceError` instance keeps its `.balance` attribute (`50`) even when caught via `except Exception as e:`, and `super().__init__` sets `str(e)` to `'Low: 50'`."
+  },
+  {
+    "unit": 14,
+    "topic": "Custom Exceptions",
+    "q": "Given `class AppError(Exception): pass` and `class ValidationError(AppError): pass`, what happens when `raise ValidationError('bad email')` runs inside `try: ... except AppError:`?",
+    "options": [
+      "It is caught by `except AppError:` because `ValidationError` is a subclass of `AppError`",
+      "It is NOT caught because the class names do not match exactly",
+      "It raises `TypeError`",
+      "It is caught only if `except ValidationError:` is also present"
+    ],
+    "ans": 0,
+    "exp": "`except AppError:` matches `AppError` and any of its subclasses, allowing callers to handle a family of custom application errors together."
+  },
+  {
+    "unit": 14,
+    "topic": "try / except Flow",
+    "q": "What is the output of the following code?\n```python\ndef parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        return -1\nprint(parse('12'), parse('ab'))\n```",
+    "options": [
+      "`12 None`",
+      "`12 -1`",
+      "`-1 -1`",
+      "`ValueError` terminates the program on the second call"
+    ],
+    "ans": 1,
+    "exp": "`parse('12')` succeeds and returns `12`; `parse('ab')` triggers `ValueError` in `int('ab')`, which is caught and returns `-1`."
+  },
+  {
+    "unit": 14,
+    "topic": "Built-in Exceptions",
+    "q": "Which exception is raised by `10 % 0` and `10 // 0` in Python?",
+    "options": [
+      "`ValueError`",
+      "`OverflowError`",
+      "`ZeroDivisionError`",
+      "`FloatingPointError`"
+    ],
+    "ans": 2,
+    "exp": "Division, floor division (`//`), and modulo (`%`) by zero all raise `ZeroDivisionError`."
+  },
+  {
+    "unit": 15,
+    "topic": "Decorators",
+    "q": "What is printed by the following decorator code?\n```python\ndef shout(fn):\n    def wrapper(*args, **kwargs):\n        return fn(*args, **kwargs).upper()\n    return wrapper\n\n@shout\ndef greet(name):\n    return f'hi {name}'\n\nprint(greet('riya'))\n```",
+    "options": [
+      "`HI RIYA`",
+      "`hi riya`",
+      "`RIYA`",
+      "`TypeError`"
+    ],
+    "ans": 0,
+    "exp": "`@shout` replaces `greet` with `wrapper`, which calls `fn('riya')` (`'hi riya'`) and converts the returned string to uppercase `'HI RIYA'`."
+  },
+  {
+    "unit": 15,
+    "topic": "Decorators",
+    "q": "When is a decorator function `dec` executed for `@dec` placed above `def work():`?",
+    "options": [
+      "Every time `work()` is called",
+      "Immediately at function definition time (when the module/function is loaded)",
+      "Only if `work()` raises an exception",
+      "Only when `work.__name__` is accessed"
+    ],
+    "ans": 1,
+    "exp": "`@dec` runs once at definition time (`work = dec(work)`), whereas the returned `wrapper` runs each time `work()` is subsequently called."
+  },
+  {
+    "unit": 15,
+    "topic": "Decorators",
+    "q": "What metadata of the original function does `@functools.wraps(fn)` copy onto a decorator's `wrapper` function?",
+    "options": [
+      "Only the function's return value",
+      "Local variables created inside `fn`",
+      "Attributes such as `__name__` and `__doc__`",
+      "Only the bytecode of `fn`, bypassing `wrapper`"
+    ],
+    "ans": 2,
+    "exp": "`@functools.wraps(fn)` copies `__name__`, `__doc__`, `__annotations__`, and related metadata from `fn` to `wrapper` for debugging and introspection."
+  },
+  {
+    "unit": 15,
+    "topic": "Iterables vs Iterators",
+    "q": "What happens if you call `next(it)` again AFTER an iterator `it` has already raised `StopIteration`?",
+    "options": [
+      "It automatically restarts from the first item",
+      "It returns `None`",
+      "It raises `IndexError`",
+      "It continues raising `StopIteration`"
+    ],
+    "ans": 3,
+    "exp": "Once a Python iterator is exhausted, every subsequent `next(it)` call raises `StopIteration` (unless a default value is passed as `next(it, default)`)."
+  },
+  {
+    "unit": 15,
+    "topic": "Iterables vs Iterators",
+    "q": "What does `it = iter([5, 10]); print(next(it, 0), next(it, 0), next(it, 0))` output?",
+    "options": [
+      "`5 10 0`",
+      "`5 10 None`",
+      "`5 10 StopIteration`",
+      "`0 0 0`"
+    ],
+    "ans": 0,
+    "exp": "The first two `next()` calls yield `5` and `10`; once exhausted, `next(it, 0)` returns the fallback default `0` instead of raising `StopIteration`."
+  },
+  {
+    "unit": 15,
+    "topic": "Iterables vs Iterators",
+    "q": "Why does `iter([1, 2, 3]) is [1, 2, 3]` evaluate to `False`, whereas `it = iter([1, 2, 3]); iter(it) is it` evaluates to `True`?",
+    "options": [
+      "`list` is an iterator while `it` is not",
+      "A `list` is an iterable that creates a fresh iterator object on `iter(lst)`, whereas an iterator's `__iter__()` returns `self`",
+      "`iter()` always copies lists into tuples",
+      "Because lists are mutable and iterators are immutable"
+    ],
+    "ans": 1,
+    "exp": "Iterables produce a new iterator on `iter(obj)`; iterators implement `__iter__` returning `self` so they can also be used anywhere an iterable (like `for`) is expected."
+  },
+  {
+    "unit": 15,
+    "topic": "Generators (yield vs list)",
+    "q": "Why does a generator `(x * 2 for x in range(10_000_000))` use $O(1)$ memory compared to `[x * 2 for x in range(10_000_000)]`?",
+    "options": [
+      "Generators compress all integers onto disk automatically",
+      "Generators store only the first and last numbers",
+      "Generators compute and yield one item at a time on demand instead of materializing all 10 million elements in RAM",
+      "Generators discard even numbers"
+    ],
+    "ans": 2,
+    "exp": "A list comprehension builds the entire 10-million-element list in memory ($O(n)$ space), whereas a generator suspends and yields one value at a time ($O(1)$ space)."
+  },
+  {
+    "unit": 15,
+    "topic": "Generators (yield vs list)",
+    "q": "What is printed by the following generator code?\n```python\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\ng = countdown(3)\nprint(next(g), list(g))\n```",
+    "options": [
+      "`3 [3, 2, 1]`",
+      "`3 [1, 2]`",
+      "`3 []`",
+      "`3 [2, 1]`"
+    ],
+    "ans": 3,
+    "exp": "`next(g)` consumes the first yielded item (`3`), and `list(g)` drains the remaining yielded items (`2` and `1`), printing `3 [2, 1]`."
+  },
+  {
+    "unit": 15,
+    "topic": "Generators (yield vs list)",
+    "q": "What happens immediately when you execute `g = squares(5)` where `def squares(n): for i in range(n): yield i*i`?",
+    "options": [
+      "A generator object is returned without executing the body of `squares` yet",
+      "The loop runs all 5 iterations immediately and stores a list",
+      "`0` is returned immediately",
+      "Nothing is returned until `next(g)` is called twice"
+    ],
+    "ans": 0,
+    "exp": "Calling a generator function only creates and returns a generator object; execution of its body begins only on the first `next(g)` call."
+  },
+  {
+    "unit": 15,
+    "topic": "Coroutines (yield / send)",
+    "q": "What is printed by the following generator-based coroutine?\n```python\ndef running_max():\n    m = yield\n    while True:\n        x = yield m\n        if x > m:\n            m = x\nc = running_max()\nnext(c)\nprint(c.send(5), c.send(2), c.send(9))\n```",
+    "options": [
+      "`None 5 9`",
+      "`5 5 9`",
+      "`5 2 9`",
+      "`TypeError`"
+    ],
+    "ans": 1,
+    "exp": "`next(c)` primes `c` up to `m = yield`. Sending `5` sets `m = 5` and yields `5`; sending `2` keeps `m = 5`; sending `9` updates `m = 9` and yields `9`."
+  },
+  {
+    "unit": 15,
+    "topic": "Coroutines vs Subroutines",
+    "q": "How does a coroutine's execution lifecycle differ from a traditional subroutine (`def func(): ... return ...`)?",
+    "options": [
+      "A subroutine can suspend mid-execution and resume later, whereas a coroutine cannot",
+      "A coroutine cannot receive input arguments when started",
+      "A subroutine runs from entry to `return` using a fresh call frame each time, whereas a coroutine suspends at `yield`/`await`, retains state, and resumes later",
+      "Coroutines can only execute inside C extensions"
+    ],
+    "ans": 2,
+    "exp": "Subroutines have a single entry and exit (their local state is destroyed upon `return`), whereas coroutines suspend and resume execution across multiple yields/awaits while preserving local state."
+  },
+  {
+    "unit": 15,
+    "topic": "Coroutines vs Threads",
+    "q": "Which statement accurately compares Python `asyncio` coroutines with OS threads?",
+    "options": [
+      "`asyncio` coroutines run simultaneously on multiple CPU cores without the GIL",
+      "OS threads cannot experience race conditions",
+      "`asyncio` coroutines use preemptive OS kernel scheduling at arbitrary bytecode boundaries",
+      "`asyncio` coroutines run cooperatively on a single event loop thread with minimal memory overhead, whereas OS threads are preemptively scheduled by the OS"
+    ],
+    "ans": 3,
+    "exp": "Coroutines yield control cooperatively at explicit `await` points within one thread (very low memory/context-switch cost), while OS threads are preemptively scheduled by the kernel."
+  },
+  {
+    "unit": 15,
+    "topic": "async / await / asyncio",
+    "q": "How can two `async def` I/O coroutines `fetch_a()` and `fetch_b()` be awaited concurrently so both run in parallel on the event loop?",
+    "options": [
+      "`await asyncio.gather(fetch_a(), fetch_b())`",
+      "`await fetch_a(); await fetch_b()` sequentially without tasks",
+      "`fetch_a() + fetch_b()`",
+      "`asyncio.run(fetch_a()); asyncio.run(fetch_b())` inside an `async def`"
+    ],
+    "ans": 0,
+    "exp": "`asyncio.gather(fetch_a(), fetch_b())` schedules both coroutines concurrently on the event loop and awaits all results, whereas sequential `await` runs one after the other."
+  },
+  {
+    "unit": 15,
+    "topic": "async / await / asyncio",
+    "q": "What is the printed output of the following `asyncio` script?\n```python\nimport asyncio\n\nasync def task(name, delay):\n    await asyncio.sleep(delay)\n    return name\n\nasync def main():\n    res = await asyncio.gather(task('A', 0.2), task('B', 0.1))\n    print(res)\n\nasyncio.run(main())\n```",
+    "options": [
+      "`['B', 'A']`",
+      "`['A', 'B']`",
+      "`('B', 'A')`",
+      "`None`"
+    ],
+    "ans": 1,
+    "exp": "`asyncio.gather()` always returns a list of results in the exact order the awaitables were passed (`['A', 'B']`), even though `task('B', 0.1)` finishes earlier."
+  },
+  {
+    "unit": 15,
+    "topic": "async / await / asyncio",
+    "q": "Where is `await` allowed in standard Python syntax?",
+    "options": [
+      "Anywhere at the top level of a `.py` module",
+      "Inside any regular `def` function",
+      "Only inside an `async def` coroutine function (or async comprehension/context)",
+      "Only inside a `finally` block"
+    ],
+    "ans": 2,
+    "exp": "Using `await` outside an `async def` function raises a `SyntaxError` in standard Python scripts; top-level entry points use `asyncio.run(...)`."
+  },
+  {
+    "unit": 16,
+    "topic": "DBMS & 3-Tier Architecture",
+    "q": "In the 3-Schema DBMS architecture, which level describes the logical structure of the entire database (tables, relationships, constraints) for all users while hiding physical storage details?",
+    "options": [
+      "Conceptual (Logical) Schema",
+      "Internal (Physical) Schema",
+      "External (View) Schema",
+      "Presentation Tier"
+    ],
+    "ans": 0,
+    "exp": "The Conceptual schema defines the overall logical design (entities, attributes, relationships, constraints) independently of physical storage (Internal) and tailored user views (External)."
+  },
+  {
+    "unit": 16,
+    "topic": "DBMS & 3-Tier Architecture",
+    "q": "In a 3-tier web application, which tier typically validates business rules and executes SQL queries via `mysql.connector`?",
+    "options": [
+      "Presentation Tier (Browser/UI)",
+      "Application (Middle/Business Logic) Tier",
+      "Database Storage Engine Tier",
+      "Internal Disk Block Tier"
+    ],
+    "ans": 1,
+    "exp": "The Application (middle) tier hosts business logic, enforces validation/authorization, and communicates with the Database tier using drivers such as `mysql.connector`."
+  },
+  {
+    "unit": 16,
+    "topic": "ER Model & Keys",
+    "q": "In an ER diagram, what distinguishes a **Weak Entity** from a strong entity?",
+    "options": [
+      "A weak entity has no attributes at all",
+      "A weak entity cannot participate in any relationship",
+      "A weak entity lacks a sufficient primary key of its own and depends on an identifying (owner) entity via a partial key",
+      "A weak entity is always mapped to a SQL `VIEW` instead of a table"
+    ],
+    "ans": 2,
+    "exp": "A weak entity (e.g., `Dependent` belonging to `Employee`) has only a partial key and relies on an identifying relationship with an owner entity to form its full primary key."
+  },
+  {
+    "unit": 16,
+    "topic": "Database Keys",
+    "q": "A `Student` table has columns `(roll_no, email, aadhaar_no, name)`, where `roll_no`, `email`, and `aadhaar_no` are all minimal unique identifiers. If `roll_no` is chosen as the Primary Key, what are `email` and `aadhaar_no` called?",
+    "options": [
+      "Foreign Keys",
+      "Composite Keys",
+      "Partial Keys",
+      "Alternate Keys"
+    ],
+    "ans": 3,
+    "exp": "All three minimal unique identifiers are Candidate Keys; the chosen one (`roll_no`) is the Primary Key, and the remaining Candidate Keys (`email`, `aadhaar_no`) are Alternate Keys."
+  },
+  {
+    "unit": 16,
+    "topic": "Database Keys",
+    "q": "Which statement correctly relates a **Primary Key** and a **Foreign Key**?",
+    "options": [
+      "A Foreign Key in a child table references a Primary Key (or unique key) in a parent table to enforce referential integrity",
+      "A Primary Key can contain `NULL`, whereas a Foreign Key can never contain `NULL`",
+      "A table can have multiple Primary Keys but at most one Foreign Key",
+      "A Foreign Key must always have unique values in the child table"
+    ],
+    "ans": 0,
+    "exp": "A Foreign Key links rows in a child table to a Primary/Unique Key in a parent table (enforcing referential integrity), and unlike a Primary Key, a Foreign Key may repeat or be `NULL` (if nullable)."
+  },
+  {
+    "unit": 16,
+    "topic": "SQL Categories (DDL/DML/TCL/DCL)",
+    "q": "Which SQL command category is paired INCORRECTLY with an example command?",
+    "options": [
+      "DDL: `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`",
+      "DML: `GRANT`, `REVOKE`",
+      "TCL: `COMMIT`, `ROLLBACK`, `SAVEPOINT`",
+      "DML: `SELECT`, `INSERT`, `UPDATE`, `DELETE`"
+    ],
+    "ans": 1,
+    "exp": "`GRANT` and `REVOKE` belong to DCL (Data Control Language), not DML (Data Manipulation Language)."
+  },
+  {
+    "unit": 16,
+    "topic": "SQL DML (SELECT / Clauses)",
+    "q": "Which SQL clause filters **grouped** rows after `GROUP BY` has computed aggregate functions like `COUNT(*)` or `AVG(salary)`?",
+    "options": [
+      "`WHERE`",
+      "`ORDER BY`",
+      "`HAVING`",
+      "`DISTINCT`"
+    ],
+    "ans": 2,
+    "exp": "`WHERE` filters individual rows before grouping, whereas `HAVING` filters groups created by `GROUP BY` using aggregate conditions."
+  },
+  {
+    "unit": 16,
+    "topic": "SQL Categories (DDL/DML/TCL/DCL)",
+    "q": "Which DCL statement revokes `INSERT` permission on table `db.orders` from `'clerk'@'localhost'`?",
+    "options": [
+      "`DELETE INSERT ON db.orders FROM 'clerk'@'localhost';`",
+      "`DROP PRIVILEGE INSERT ON db.orders FOR 'clerk'@'localhost';`",
+      "`REMOVE INSERT ON db.orders TO 'clerk'@'localhost';`",
+      "`REVOKE INSERT ON db.orders FROM 'clerk'@'localhost';`"
+    ],
+    "ans": 3,
+    "exp": "DCL uses `REVOKE <privilege> ON <object> FROM <user>;` to withdraw previously granted permissions."
+  },
+  {
+    "unit": 16,
+    "topic": "MySQL Connector",
+    "q": "What is the standard order of operations when inserting a row into MySQL using `mysql.connector` with default `autocommit=False`?",
+    "options": [
+      "`connect()` -> `cursor()` -> `execute()` -> `commit()` -> `close()`",
+      "`cursor()` -> `connect()` -> `commit()` -> `execute()`",
+      "`connect()` -> `execute()` -> `fetchall()` -> `rollback()`",
+      "`execute()` -> `connect()` -> `cursor()` -> `commit()`"
+    ],
+    "ans": 0,
+    "exp": "You first open a connection (`mysql.connector.connect(...)`), create a cursor (`conn.cursor()`), run `cur.execute(...)`, call `conn.commit()` to persist changes, and close resources."
+  },
+  {
+    "unit": 16,
+    "topic": "MySQL Connector",
+    "q": "What happens in `mysql.connector` if an exception occurs after `cur.execute('UPDATE ...')` and the `except` block calls `conn.rollback()`?",
+    "options": [
+      "Only the last SQL character is undone",
+      "All uncommitted changes since the previous `commit()` are discarded, keeping the database consistent",
+      "The entire table is dropped",
+      "The connection is permanently locked against future queries"
+    ],
+    "ans": 1,
+    "exp": "`conn.rollback()` undoes every uncommitted DML change in the current transaction back to the last `commit()`, preserving atomicity."
+  },
+  {
+    "unit": 16,
+    "topic": "MySQL Connector",
+    "q": "If a `SELECT` query matches 4 rows and you execute `rows = cur.fetchall()` twice in a row without re-running `cur.execute()`, what does the second `cur.fetchall()` return?",
+    "options": [
+      "The same 4 rows again",
+      "`None`",
+      "An empty list `[]`",
+      "`IndexError`"
+    ],
+    "ans": 2,
+    "exp": "A cursor streams forward through its result set; once `fetchall()` consumes all rows, a second `fetchall()` returns an empty list `[]`."
+  },
+  {
+    "unit": 16,
+    "topic": "MySQL Connector",
+    "q": "After executing `cur.execute('DELETE FROM logs WHERE age > 30')`, what does `cur.rowcount` return?",
+    "options": [
+      "The total number of columns in `logs`",
+      "Always `-1` for `DELETE` statements",
+      "A list of the deleted row IDs",
+      "The number of rows actually deleted by that statement"
+    ],
+    "ans": 3,
+    "exp": "For DML statements (`INSERT`, `UPDATE`, `DELETE`), `cursor.rowcount` reports the exact count of rows affected."
+  },
+  {
+    "unit": 16,
+    "topic": "Pandas read_csv",
+    "q": "What does `pd.read_csv('marks.csv', usecols=['name', 'score'], nrows=50)` do?",
+    "options": [
+      "Reads only the `'name'` and `'score'` columns for the first 50 data rows into a DataFrame",
+      "Skips the first 50 rows and drops `'name'` and `'score'`",
+      "Writes 50 rows back to `'marks.csv'`",
+      "Reads all columns and filters where `score == 50`"
+    ],
+    "ans": 0,
+    "exp": "`usecols` restricts which columns are parsed and `nrows=50` caps reading to the first 50 data rows."
+  },
+  {
+    "unit": 16,
+    "topic": "Pandas Summary Statistics",
+    "q": "Given `s = pd.Series([10, 20, 30, 40, None])`, what do `s.count()`, `s.mean()`, and `s.median()` return?",
+    "options": [
+      "`5`, `20.0`, `30.0`",
+      "`4`, `25.0`, `25.0`",
+      "`4`, `NaN`, `NaN`",
+      "`5`, `25.0`, `25.0`"
+    ],
+    "ans": 1,
+    "exp": "Pandas summary statistics skip `NaN`/`None` by default (`skipna=True`): there are `4` non-null entries (`[10, 20, 30, 40]`), whose mean is `25.0` and median is `(20+30)/2 = 25.0`."
+  },
+  {
+    "unit": 16,
+    "topic": "Pandas Summary Statistics",
+    "q": "Given `s = pd.Series([4, 4, 4, 4])`, what does `s.std()` return in Pandas?",
+    "options": [
+      "`4.0`",
+      "`1.0`",
+      "`0.0`",
+      "`NaN`"
+    ],
+    "ans": 2,
+    "exp": "All values in `s` are identical (`4`), so there is zero spread around the mean and the standard deviation `s.std()` is `0.0`."
+  }
+]

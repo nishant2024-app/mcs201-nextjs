@@ -1,0 +1,1302 @@
+[
+  {
+    "unit": 9,
+    "topic": "Python Basics",
+    "q": "Why is Python frequently described as a \"batteries included\" programming language?",
+    "options": [
+      "It comes bundled with a comprehensive standard library ready for common tasks",
+      "It can only run on battery-powered microcontrollers",
+      "It compiles directly to hardware machine code without an interpreter",
+      "It automatically recharges CPU threads during garbage collection"
+    ],
+    "ans": 0,
+    "exp": "Unit 9 notes that due to its comprehensive standard library, Python is often described as a \"batteries included\" language."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Basics",
+    "q": "Which combination of programming paradigms is supported by Python?",
+    "options": [
+      "Only logic and declarative database programming",
+      "Only object-oriented and assembly programming",
+      "Only procedural programming",
+      "Structured (procedural), object-oriented, and functional programming"
+    ],
+    "ans": 3,
+    "exp": "Unit 9 states that Python supports multiple programming paradigms: structured (particularly procedural), object-oriented, and functional programming."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "How does error debugging in Python differ from error debugging in C?",
+    "options": [
+      "Python compiles the entire source file first and reports all errors at the end, whereas C stops on the first line",
+      "Neither language reports line numbers during debugging",
+      "Python processes one instruction at a time, shows errors instantly, and stops at that instruction, whereas C compiles the entire source code before showing all errors",
+      "Python ignores syntax errors until deployment, whereas C catches only runtime errors"
+    ],
+    "ans": 2,
+    "exp": "According to the Unit 9 comparison table, Python performs compilation and execution simultaneously one instruction at a time and stops immediately on an error, while C compiles the entire source code and reports all errors together."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "Which statement accurately compares the function renaming mechanism in Python and C?",
+    "options": [
+      "Both Python and C allow the same function to be invoked under two different names natively",
+      "Python supports using the same function by two different names, whereas C does not",
+      "Neither Python nor C allows aliasing a function name",
+      "C supports function renaming via assignments, while Python forbids it"
+    ],
+    "ans": 1,
+    "exp": "Unit 9's C vs Python comparison highlights that Python supports the function renaming mechanism (using the same function by two different names), while C does not."
+  },
+  {
+    "unit": 9,
+    "topic": "Python vs C",
+    "q": "How do pointers and data-structure implementation compare between Python and C?",
+    "options": [
+      "Both languages require explicit `malloc` and pointer dereferencing to implement lists",
+      "Python relies heavily on explicit pointer arithmetic, while C provides built-in `append` and `insert` functions",
+      "Pointers are optional in Python via `import pointers`, whereas C has no pointers",
+      "Pointers are not available in Python and data structures are eased by built-in `insert`/`append` functions, whereas C frequently uses pointers and explicit function implementation"
+    ],
+    "ans": 3,
+    "exp": "Unit 9 explains that pointer functionality is not available in Python (which offers built-in `insert` and `append` functions), whereas pointers and explicit data-structure functions are used in C."
+  },
+  {
+    "unit": 9,
+    "topic": "Python History",
+    "q": "To ease migration from Python 2 to Python 3, what strategy was adopted in Python 2.x releases such as Python 2.7 (released in 2010)?",
+    "options": [
+      "Python 2.7 removed all backward compatibility with Python 2.0",
+      "Some Python 3 features were backported to Python 2.x versions",
+      "Python 2.7 automatically translated C extensions into Java bytecode",
+      "Python 2.7 eliminated list comprehensions and garbage collection"
+    ],
+    "ans": 1,
+    "exp": "Unit 9 states that to make the migration process easier, some features of Python 3 were backported to Python 2.x versions, with Python 2.7 being the last 2.x version (released in 2010, discontinued in 2020)."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "In the default CPython distribution, in which language(s) is its large standard library written?",
+    "options": [
+      "C# on the .NET Common Language Runtime",
+      "RPython exclusively",
+      "A mixture of C and Python",
+      "Pure Java bytecode"
+    ],
+    "ans": 2,
+    "exp": "Unit 9 notes that CPython is written in C and is distributed with a large standard library written in a mixture of C and Python."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Which gaming handheld platform is specifically cited in Unit 9 as using `ds-python`, a variant derived from Stackless Python?",
+    "options": [
+      "Nintendo DS",
+      "Sony PlayStation Portable",
+      "Raspberry Pi Pico",
+      "Xbox 360"
+    ],
+    "ans": 0,
+    "exp": "Unit 9 mentions that Stackless Python emphasizes concurrency using tasklets and channels and was used by `ds-python` for the Nintendo DS."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Which statement accurately describes Jython according to Unit 9?",
+    "options": [
+      "Jython runs exclusively on Microsoft's Common Language Runtime (CLR)",
+      "Jython compiles programs into Java bytecode for the JVM and uses Java class libraries, but is slower and less compatible with CPython libraries",
+      "Jython offers 100% binary compatibility with CPython C-extension modules",
+      "Jython compiles Python programs directly to x86 native machine code via RPython"
+    ],
+    "ans": 1,
+    "exp": "Unit 9 explains that Jython compiles Python code to Java bytecode for the JVM and lets programs use Java class libraries, but compared to CPython it is slower and less compatible with CPython libraries."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Why does IronPython perform better than standard CPython for multi-threaded or multi-core Python programs?",
+    "options": [
+      "It includes a Just-In-Time (JIT) compiler and lacks a Global Interpreter Lock (GIL)",
+      "It runs on microcontrollers using MicroPython tasklets",
+      "It restricts execution to a single thread on the JVM",
+      "It converts Python code into C++ templates at install time"
+    ],
+    "ans": 0,
+    "exp": "Unit 9 points out that IronPython (written in C# for .NET's CLR) has a JIT compiler and no Global Interpreter Lock, giving better performance when threads or multiple cores are heavily used."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Implementations",
+    "q": "Besides compiling source code to native machine code using a JIT compiler, what concurrency mode comes enabled by default in PyPy?",
+    "options": [
+      "Java RMI threading",
+      ".NET Common Language Runtime async pools",
+      "Hardware interrupt handlers for microcontrollers",
+      "Stackless mode providing micro-threads for massive concurrency"
+    ],
+    "ans": 3,
+    "exp": "Unit 9 notes that PyPy (written in RPython) uses a JIT compiler and comes by default with support for stackless mode, providing micro-threads for massive concurrency."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which pair of Python frameworks is presented in Unit 9 for building mobile applications, and which is noted as more mature?",
+    "options": [
+      "Theano and Keras; Theano is noted as more mature",
+      "Django and Flask; Flask is noted as more mature",
+      "Kivy and BeeWare; Kivy is noted as the more mature platform",
+      "Pygame and Pyglet; Pyglet is noted as more mature"
+    ],
+    "ans": 2,
+    "exp": "Unit 9 highlights Kivy (cross-platform GUI for desktop, Raspberry Pi, iOS, and Android) and BeeWare (native-looking mobile/desktop apps) for mobile development, noting Kivy as the more mature platform."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which three Python web frameworks are explicitly highlighted in Unit 9 for supporting protocols like HTTPS, FTP, SSL and processing JSON, XML, and E-Mail?",
+    "options": [
+      "NumPy, SciPy, and Pandas",
+      "Django, Flask, and Pyramid",
+      "PyTorch, Keras, and Theano",
+      "Kivy, BeeWare, and PySoy"
+    ],
+    "ans": 1,
+    "exp": "Section 9.3 of Unit 9 lists Django, Flask, and Pyramid as famous Python web development frameworks with backend logic for HTTPS, FTP, SSL, JSON, XML, and E-Mail."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which Python library is specifically identified in Unit 9 for developing 3D games, alongside 2D/multimedia libraries Pygame and Pyglet?",
+    "options": [
+      "Theano",
+      "Seaborn",
+      "PySoy",
+      "Scrapy"
+    ],
+    "ans": 2,
+    "exp": "Section 9.3 mentions Pygame and Pyglet for interactive games and notes PySoy as a Python library for developing 3D games (citing games such as Civilization-IV, Disney's Toontown Online, and Vega Strike)."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which hardware board is cited in Unit 9 as a renowned embedded platform that uses Python for computing, IoT, and smart gadgets?",
+    "options": [
+      "Raspberry Pi",
+      "IBM System/360",
+      "Nintendo Wii",
+      "Sun SPARCstation"
+    ],
+    "ans": 0,
+    "exp": "Unit 9 cites Raspberry Pi as a renowned embedded application using Python (alongside MicroPython on microcontrollers) for IoT, mobile apps, and smart gadgets."
+  },
+  {
+    "unit": 9,
+    "topic": "Architecture & Terms",
+    "q": "According to the Module vs. Package comparison in Unit 9 (Section 9.4), which statement about wildcard `*` imports is correct?",
+    "options": [
+      "Wildcard `*` works by default for packages but raises an error for modules",
+      "Wildcard `*` can only be used inside CPython, not PyPy",
+      "Wildcard `*` requires an `__init__.py` file inside every standalone module",
+      "Wildcard `*` can import everything from a module, whereas by default it does not work the same way for packages"
+    ],
+    "ans": 3,
+    "exp": "Section 9.4 states three differences between modules and packages: a module is a file while a package is a directory with `__init__.py`, and wildcard `*` imports everything from a module but does not work with packages by default."
+  },
+  {
+    "unit": 9,
+    "topic": "Architecture & Terms",
+    "q": "In Unit 9, how do you import a module `load` inside subpackage `Sound` of package `Game` while giving it a shorter alias `loader`?",
+    "options": [
+      "`include Game.Sound.load -> loader`",
+      "`import Game.Sound.load as loader`",
+      "`using Game.Sound.load = loader`",
+      "`alias Game/Sound/load loader`"
+    ],
+    "ans": 1,
+    "exp": "Unit 9 demonstrates importing a package module with `import Game.Sound.load` and giving it an alias using the `as` keyword."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "What is the primary purpose of Theano, and what drawback does Unit 9 mention compared to TensorFlow?",
+    "options": [
+      "It creates statistical heat maps and violin plots, but cannot run on Windows",
+      "It defines, optimizes, and evaluates complex mathematical expressions on multidimensional arrays rapidly, but its syntax is hard for beginners",
+      "It builds web-crawling spider bots, but lacks JSON support",
+      "It packages native mobile GUIs, but does not support iOS"
+    ],
+    "ans": 1,
+    "exp": "Unit 9 explains that Theano evaluates multidimensional array math expressions almost 100x faster than CPU alone, but notes that its syntax is quite hard for beginners compared to TensorFlow."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which machine learning compiler is mentioned in Unit 9 as boosting PyTorch's deep neural network and tensor computation performance?",
+    "options": [
+      "PySoy",
+      "RPython",
+      "Spider",
+      "Glow"
+    ],
+    "ans": 3,
+    "exp": "Section 9.4 states that PyTorch's deep neural networks and tensor computations are boosted by the machine learning compiler \"Glow\"."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which statement best describes Scikit-learn as presented in Unit 9?",
+    "options": [
+      "An open-source ML library supporting both supervised and unsupervised learning with algorithms like DBSCAN, gradient boosting, random forests, SVMs, and k-means",
+      "A web-scraping spider framework for extracting URLs from HTML",
+      "A Python implementation written in C# for the .NET framework",
+      "A 3D game engine built on Pygame"
+    ],
+    "ans": 0,
+    "exp": "Unit 9 describes Scikit-learn as an open-source machine learning library interoperating with NumPy and SciPy, supporting supervised and unsupervised ML via DBSCAN, gradient boosting, random forests, SVMs, and k-means."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which set of external data sources is explicitly listed in Unit 9 as readable by Pandas for data analysis and manipulation?",
+    "options": [
+      "CSV, SQL databases, JSON files, and Excel",
+      "Only NumPy `.npy` binary files",
+      "Only plain `.txt` files",
+      "Only XML web feeds"
+    ],
+    "ans": 0,
+    "exp": "Section 9.4 states that Pandas can read data from a broad range of sources including CSV, SQL databases, JSON files, and Excel."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which types of statistical plots are specifically mentioned in Unit 9 as easy to generate using Seaborn (built on Matplotlib)?",
+    "options": [
+      "3D ray-traced game scenes",
+      "Circuit board schematics",
+      "Time series, heat maps, and violin plots",
+      "UML sequence diagrams"
+    ],
+    "ans": 2,
+    "exp": "Unit 9 highlights that Seaborn builds on Matplotlib to easily create statistical graphics such as time series, heat maps, and violin plots."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "Which Python library is described in Unit 9 as a data-mining tool for building web-crawling \"spider bots\" that retrieve structured data from websites and APIs?",
+    "options": [
+      "Scrapy",
+      "Keras",
+      "Seaborn",
+      "SciPy"
+    ],
+    "ans": 0,
+    "exp": "Section 9.4 identifies Scrapy as widely used in data science/mining to build crawling programs (spider bots) for extracting structured data like URLs or contact information."
+  },
+  {
+    "unit": 9,
+    "topic": "Python Ecosystem",
+    "q": "What is Anaconda as introduced in Section 9.5 of Unit 9?",
+    "options": [
+      "A hardware microcontroller manufactured by the Python Software Foundation",
+      "A proprietary web-only Python compiler for Android",
+      "A free, open-source distribution of Python and R bundling IDEs like Jupyter Notebook, Spyder, and VS Code for scientific computing",
+      "A built-in Python module for managing binary files"
+    ],
+    "ans": 2,
+    "exp": "Unit 9 defines Anaconda as a free, open-source distribution of Python and R for scientific computing and data science that bundles IDEs such as Jupyter Notebook, Spyder, and VS Code."
+  },
+  {
+    "unit": 9,
+    "topic": "Architecture & Terms",
+    "q": "In Section 9.6 (Program Structure in Python), when a program consists of `a.py`, `b.py`, and `c.py` where `a.py` is the high-level file, what is the role of `b.py` and `c.py`?",
+    "options": [
+      "They are mandatory `__init__.py` clones required in every script folder",
+      "They are temporary log files generated by Google Colab",
+      "They are compiled C executables that must be launched before `a.py`",
+      "They are module files containing statements/tools that are generally not started directly, but invoked by `a.py`"
+    ],
+    "ans": 3,
+    "exp": "Section 9.6 explains that the top-level file (`a.py`) holds the main path of control where execution starts, while `b.py` and `c.py` are modules generally not started directly but invoked by `a.py`."
+  },
+  {
+    "unit": 10,
+    "topic": "Identifiers & Keywords",
+    "q": "Which statement is true about the capitalization of all Python keywords (Check Your Progress 1)?",
+    "options": [
+      "All keywords are capitalized",
+      "All keywords are strictly lowercase",
+      "All keywords are strictly uppercase",
+      "Most are lowercase, except `True`, `False`, and `None` which are capitalized"
+    ],
+    "ans": 3,
+    "exp": "Unit 10 Check Your Progress 1 Q3 answers 'None of the above' to all-lowercase/uppercase/capitalized because `True`, `False`, and `None` start with uppercase letters while all other keywords are lowercase."
+  },
+  {
+    "unit": 10,
+    "topic": "Statements & Expressions",
+    "q": "What output is displayed when a Python script file containing only the statement `y = 3.14` is executed (Check Your Progress 2)?",
+    "options": [
+      "3.14",
+      "y = 3.14",
+      "No output is displayed",
+      "y"
+    ],
+    "ans": 2,
+    "exp": "Section 10.4 and Check Your Progress 2 Q5 state that an assignment statement by itself produces no output."
+  },
+  {
+    "unit": 10,
+    "topic": "Variables",
+    "q": "What error occurs when you execute `apple = mango` if `mango` has not been defined earlier (Check Your Progress 3)?",
+    "options": [
+      "SyntaxError",
+      "TypeError",
+      "NameError",
+      "ValueError"
+    ],
+    "ans": 2,
+    "exp": "Check Your Progress 3 Q11 shows that referencing an unassigned identifier `mango` on the right-hand side raises a `NameError`."
+  },
+  {
+    "unit": 10,
+    "topic": "Variables",
+    "q": "Which of the following is a valid variable name in Python?",
+    "options": [
+      "`1do`",
+      "`do it`",
+      "`do+1`",
+      "`_do1`"
+    ],
+    "ans": 3,
+    "exp": "Unit 10 Section 10.3 & Check Your Progress 3 Q8 explain that identifiers cannot contain spaces (`do it`), operators (`do+1`), or start with a digit (`1do`), whereas starting with `_` followed by letters/digits (`_do1`) is valid."
+  },
+  {
+    "unit": 10,
+    "topic": "Variables",
+    "q": "What does the statement `x = y = z = 5` accomplish in Python?",
+    "options": [
+      "Raises a SyntaxError because `=` cannot be chained",
+      "Creates a tuple `(x, y, z)` containing `(5, 5, 5)`",
+      "Compares whether `x`, `y`, and `z` are equal to `5`",
+      "Assigns the integer `5` to `x`, `y`, and `z` simultaneously"
+    ],
+    "ans": 3,
+    "exp": "Section 10.5 demonstrates simultaneous assignment (`x = y = z = 5`) to bind the same value to multiple variables in one statement."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "What is the result of executing the following code snippet (Check Your Progress 4)?\n```python\ny = 10\nx = y += 2\nprint(x)\n```",
+    "options": [
+      "TypeError",
+      "SyntaxError",
+      "12",
+      "10"
+    ],
+    "ans": 1,
+    "exp": "In Python, augmented assignment (`+=`) is a statement and does not return a value, so `x = y += 2` raises a `SyntaxError` (Check Your Progress 4 Q14)."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "What is the output of the following code (Check Your Progress 4)?\n```python\na = 100\nb = 200\nprint(a and b)\n```",
+    "options": [
+      "100",
+      "200",
+      "False",
+      "True"
+    ],
+    "ans": 1,
+    "exp": "Since `100` is non-zero (truthy), `a and b` evaluates and returns the second operand `200` (Check Your Progress 4 Q15)."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "Given `a = 4` (`100` in binary) and `b = 11` (`1011` in binary), what is printed by `print(a | b)` and `print(a >> 2)` (Check Your Progress 4)?",
+    "options": [
+      "15 and 1",
+      "14 and 2",
+      "14 and 1",
+      "15 and 2"
+    ],
+    "ans": 0,
+    "exp": "Bitwise OR of `0100` and `1011` is `1111` (15), and shifting `0100` right by 2 bits gives `0001` (1) (Check Your Progress 4 Q12)."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "Using Table 7 of Unit 10 where `n1 = 60` (`0011 1100`) and `n2 = 13` (`0000 1101`), what do `n1 ^ n2` and `~n1` evaluate to?",
+    "options": [
+      "49 and -61",
+      "12 and -60",
+      "49 and 60",
+      "61 and -59"
+    ],
+    "ans": 0,
+    "exp": "Table 7 shows `60 ^ 13` yields `49` (`0011 0001`), and bitwise ones' complement `~60` yields `-61` (`-(60 + 1)`)."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "Which of the following operators has the lowest precedence in Python (Check Your Progress 4)?",
+    "options": [
+      "`not`",
+      "`+`",
+      "`and`",
+      "`%`"
+    ],
+    "ans": 2,
+    "exp": "According to Table 9 (Operator Precedence) and Check Your Progress 4 Q16, precedence from higher to lower is `**`, `%`, `+`, `not`, `and`, `or`, so `and` is lowest among these four."
+  },
+  {
+    "unit": 10,
+    "topic": "Operators & Precedence",
+    "q": "If `m = 55` and `n1 = 5`, what is the value and data type of `m` after executing `m /= n1` (Table 3)?",
+    "options": [
+      "`11.0` (`float`)",
+      "`11` (`int`)",
+      "`55.0` (`float`)",
+      "`0` (`int`)"
+    ],
+    "ans": 0,
+    "exp": "Table 3 demonstrates that `m /= n1` (equivalent to `m = m / n1`) performs true division, updating `m` from `55` to `11.0` (`float`)."
+  },
+  {
+    "unit": 10,
+    "topic": "Data Types",
+    "q": "Which of the following is NOT considered one of Python's core built-in data types in Check Your Progress 5?",
+    "options": [
+      "Dictionary",
+      "Tuple",
+      "List",
+      "Class"
+    ],
+    "ans": 3,
+    "exp": "Check Your Progress 5 Q17 identifies `Class` as not being a core built-in data type (unlike Lists, Dictionaries, and Tuples)."
+  },
+  {
+    "unit": 10,
+    "topic": "Strings",
+    "q": "How does Python represent a single character, and what does `len('Hello Friend')` return?",
+    "options": [
+      "Using a dedicated `char` data type; length is `11`",
+      "As a `str` of length 1 (no separate `char` type); `len('Hello Friend')` returns `12`",
+      "As an `int` ASCII code; length is `10`",
+      "As a 1-element `tuple`; length is `12`"
+    ],
+    "ans": 1,
+    "exp": "Section 10.7.2 explains that Python has no character data type—a character is a `str` of length 1—and `len('Hello Friend')` counts all 12 characters including the space."
+  },
+  {
+    "unit": 10,
+    "topic": "Lists",
+    "q": "What is the output of the following Python code (Check Your Progress 6)?\n```python\nlist1 = [\"Python\", \"Java\", \"c\", \"C\", \"C++\"]\nprint(min(list1))\n```",
+    "options": [
+      "Raises `TypeError` because `min()` cannot be used on strings",
+      "`C++`",
+      "`C`",
+      "`c`"
+    ],
+    "ans": 2,
+    "exp": "Strings are compared lexicographically by Unicode code point. Uppercase `'C'` (67) precedes `'C++'`, `'Java'`, `'Python'`, and lowercase `'c'` (99), so `min(list1)` is `'C'` (CYP-6 Q31)."
+  },
+  {
+    "unit": 10,
+    "topic": "Lists",
+    "q": "What will be printed by the following Python code (Check Your Progress 6)?\n```python\nlist1 = [\"tom\", \"mary\", \"simon\"]\nlist1.insert(5, 8)\nprint(list1)\n```",
+    "options": [
+      "`[8, 'tom', 'mary', 'simon']`",
+      "`IndexError: list assignment index out of range`",
+      "`['tom', 'mary', 'simon', 8]`",
+      "`['tom', 'mary', 'simon', 5]`"
+    ],
+    "ans": 2,
+    "exp": "When `list.insert(index, item)` receives an index beyond the current length of the list, Python inserts the item at the end, giving `['tom', 'mary', 'simon', 8]` (CYP-6 Q33)."
+  },
+  {
+    "unit": 10,
+    "topic": "Lists",
+    "q": "What is the output of the following code (Check Your Progress 6)?\n```python\nlist1 = [1, 3, 5, 2, 4, 6, 2]\nlist1.remove(2)\nprint(sum(list1))\n```",
+    "options": [
+      "22",
+      "19",
+      "18",
+      "21"
+    ],
+    "ans": 3,
+    "exp": "`list1.remove(2)` removes only the first occurrence of `2`, leaving `[1, 3, 5, 4, 6, 2]`, whose sum is `21` (CYP-6 Q34)."
+  },
+  {
+    "unit": 10,
+    "topic": "Lists",
+    "q": "What happens when you execute `['a', 'b'] + \"cd\"` in Python (Section 10.8.1.3)?",
+    "options": [
+      "Raises `TypeError: can only concatenate list (not \"str\") to list`",
+      "Returns `['a', 'b', 'c', 'd']`",
+      "Returns `['a', 'b', 'cd']`",
+      "Raises `ValueError`"
+    ],
+    "ans": 0,
+    "exp": "Section 10.8.1.3 shows that concatenating a list directly with a string via `+` raises `TypeError`; the string must first be converted with `list(\"cd\")`."
+  },
+  {
+    "unit": 10,
+    "topic": "Tuples",
+    "q": "What is the output of the following tuple slice (Check Your Progress 7)?\n```python\ntupl = (\"annie\", \"hena\", \"sid\")\nprint(tupl[-3:0])\n```",
+    "options": [
+      "`None`",
+      "`()`",
+      "`('annie',)`",
+      "Raises `TypeError` because slicing is not allowed on tuples"
+    ],
+    "ans": 1,
+    "exp": "For a 3-element tuple, index `-3` corresponds to index `0`, so `tupl[-3:0]` is equivalent to `tupl[0:0]`, which evaluates to the empty tuple `()` (CYP-7 Q41)."
+  },
+  {
+    "unit": 10,
+    "topic": "Tuples",
+    "q": "What does `(0, 1, 500000) < (0, 3, 4)` evaluate to in Python (Section 10.8.2.2)?",
+    "options": [
+      "`True`",
+      "`None`",
+      "Raises `TypeError`",
+      "`False`"
+    ],
+    "ans": 0,
+    "exp": "Section 10.8.2.2 explains that Python compares tuples element by element and stops as soon as elements differ: `0 == 0` and `1 < 3`, so it returns `True` without inspecting `500000` vs `4`."
+  },
+  {
+    "unit": 10,
+    "topic": "Tuples",
+    "q": "Given `channels = (\"dd\", \"star\", \"sony\", \"zee\", \"dd\", \"sab\")`, what do `channels.count(\"dd\")` and `channels.index(\"dd\")` return respectively?",
+    "options": [
+      "`2` and `0`",
+      "`1` and `0`",
+      "`2` and `4`",
+      "`2` and `[0, 4]`"
+    ],
+    "ans": 0,
+    "exp": "Section 10.8.2.7 shows `count(\"dd\")` returns `2` (total occurrences) and `index(\"dd\")` returns `0` (index of the first occurrence)."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries",
+    "q": "Why does the `in` membership operator generally take constant time on a Python dictionary regardless of size, unlike on a list?",
+    "options": [
+      "Dictionaries use a hash table algorithm, whereas lists use a linear search algorithm",
+      "Dictionaries sort all keys alphabetically in a binary tree on every insertion",
+      "Dictionaries store only integer keys in fixed CPU registers",
+      "Lists do not support the `in` operator"
+    ],
+    "ans": 0,
+    "exp": "Section 10.8.3.1 explains that `in` uses linear search on lists (time proportional to length) and a hash table on dictionaries (roughly constant time regardless of item count)."
+  },
+  {
+    "unit": 10,
+    "topic": "Dictionaries",
+    "q": "What is the result of executing the following code (Check Your Progress 8)?\n```python\nd1 = {\"abc\": 5, \"def\": 6, \"ghi\": 7}\nprint(d1[0])\n```",
+    "options": [
+      "`abc`",
+      "Raises `KeyError: 0`",
+      "`5`",
+      "`{'abc': 5}`"
+    ],
+    "ans": 1,
+    "exp": "Dictionaries are accessed by keys rather than integer positional indices. Since `0` is not a key in `d1`, `d1[0]` raises `KeyError: 0` (CYP-8 Q48)."
+  },
+  {
+    "unit": 10,
+    "topic": "Sets & Frozensets",
+    "q": "What does `frozenset({\"english\": 59, \"french\": 29, \"spanish\": 21})` evaluate to (Section 10.8.4.3)?",
+    "options": [
+      "`frozenset({('english', 59), ('french', 29), ('spanish', 21)})`",
+      "Raises `TypeError` because dictionaries are mutable",
+      "`frozenset({'english', 'french', 'spanish'})`",
+      "`frozenset({59, 29, 21})`"
+    ],
+    "ans": 2,
+    "exp": "Section 10.8.4.3 demonstrates that passing a dictionary to `frozenset()` iterates over the dictionary and returns a `frozenset` containing its keys."
+  },
+  {
+    "unit": 10,
+    "topic": "Sets & Frozensets",
+    "q": "What is the output of the following set union (Check Your Progress 9)?\n```python\nset1 = {10, 20, 30, 40}\nset2 = {50, 20, \"10\", 60}\nprint(set1.union(set2))\n```",
+    "options": [
+      "`{40, 10, 50, 20, 60, 30}`",
+      "Raises `SyntaxError` because different types cannot be mixed in sets",
+      "`{40, '10', 50, 20, 60, 30}`",
+      "A set containing all 7 distinct elements: `10`, `'10'`, `20`, `30`, `40`, `50`, and `60`"
+    ],
+    "ans": 3,
+    "exp": "Sets can hold mixed types, and `10` (integer) is distinct from `'10'` (string), while duplicate `20` appears once, producing `{40, 10, '10', 50, 20, 60, 30}` (CYP-9 Q53)."
+  },
+  {
+    "unit": 10,
+    "topic": "Loops & Control Flow",
+    "q": "What value of `var` is printed when this code finishes executing (Check Your Progress 10)?\n```python\nvar = 10\nfor i in range(10):\n    for j in range(2, 10, 1):\n        if var % 2 == 0:\n            continue\n            var += 1\n    var += 1\nelse:\n    var += 1\nprint(var)\n```",
+    "options": [
+      "10",
+      "21",
+      "20",
+      "30"
+    ],
+    "ans": 1,
+    "exp": "In each of the 10 outer iterations, `var += 1` inside the `if` block is unreachable after `continue` (and when `var` is odd the `if` is skipped), while `var += 1` at the end of the outer loop runs 10 times (`10 + 10 = 20`), and the outer `for...else` adds `1` (`21`) (CYP-10 Q66)."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "Which three types of functions in Python are categorized in Section 11.2 of Unit 11?",
+    "options": [
+      "Built-in functions, user-defined functions, and anonymous functions",
+      "Compiled functions, interpreted functions, and header functions",
+      "Recursive functions, generator functions, and pointer functions",
+      "Static functions, virtual functions, and inline macros"
+    ],
+    "ans": 0,
+    "exp": "Section 11.2 classifies Python functions into three types: built-in functions (like `print()`, `max()`), user-defined functions (`def`), and anonymous functions (`lambda`)."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "How do function definition and function calling differ in Python (Check Your Progress 1)?",
+    "options": [
+      "Function definition uses `def` with parameters and body without executing the code; function calling invokes the function name with arguments to execute its body",
+      "Function calling must repeat the entire function body",
+      "A function must be redefined every time it is called in the same program",
+      "Defining a function immediately executes its body once; calling it recompiles it"
+    ],
+    "ans": 0,
+    "exp": "Unit 11 Section 11.2.1 and CYP-1 Ex 1 explain that defining a function describes its working (`def` + body) and never runs until called; once defined, it can be called any number of times."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "Which of the following best states the purpose of modularity through functions in Unit 11?",
+    "options": [
+      "Converting text files into binary files automatically",
+      "Running Python code without an interpreter",
+      "Eliminating the need for indentation in Python programs",
+      "Decomposing a large problem into manageable, reusable sub-problems to reduce duplication and ease debugging"
+    ],
+    "ans": 3,
+    "exp": "Sections 11.0 and CYP-1 Ex 1 list decomposing problems into manageable units, code reusability, reducing duplication, and easier understanding/debugging as key benefits of functions."
+  },
+  {
+    "unit": 11,
+    "topic": "Scope & Global",
+    "q": "What happens when a local variable with the same name as a global variable is created inside a function without the `global` keyword (Example 5)?",
+    "options": [
+      "Python raises a `SyntaxError` for duplicate variable naming",
+      "A separate local variable is created inside the function, leaving the global variable untouched",
+      "The function becomes a lambda function",
+      "The global variable is overwritten by the local assignment"
+    ],
+    "ans": 1,
+    "exp": "Section 11.3 (Example 5) explains that assigning a same-named variable inside a function creates a separate local variable; the function accesses its local variable and does not modify the global one."
+  },
+  {
+    "unit": 11,
+    "topic": "Scope & Global",
+    "q": "Which statement accurately describes accessing versus modifying a global integer variable inside a function without the `global` keyword (Examples 3 and 6)?",
+    "options": [
+      "Neither reading nor modifying a global variable is allowed without `global`",
+      "Modifying a global variable is allowed directly, but reading it requires `global`",
+      "A global variable can be read directly inside a function, but attempting to modify/reassign it directly without `global` is not allowed",
+      "Global variables are automatically deleted when any function starts"
+    ],
+    "ans": 2,
+    "exp": "Unit 11 Section 11.3 demonstrates that global variables can be read directly inside a function (Example 3), but cannot be directly modified there without the `global` keyword (Examples 6 and 7)."
+  },
+  {
+    "unit": 11,
+    "topic": "Function Arguments",
+    "q": "When passing required (positional) arguments to `def diff(a, b): return a - b`, what happens if a caller supplies the right number of arguments in the wrong order?",
+    "options": [
+      "Python automatically reorders them by variable name",
+      "The function executes without error, but produces an incorrect output",
+      "The function returns `None` automatically",
+      "Python raises a `SyntaxError` before execution"
+    ],
+    "ans": 1,
+    "exp": "Section 11.4 (Required Arguments) warns that if the argument count doesn't match an error is shown, whereas if the count matches but the order is wrong, the output can be incorrect."
+  },
+  {
+    "unit": 11,
+    "topic": "Function Arguments",
+    "q": "Why are keyword arguments also known as \"named arguments\" in Unit 11?",
+    "options": [
+      "They require the function itself to be anonymous",
+      "They must always be preceded by `*`",
+      "They can only accept string names as values",
+      "They are passed by specifying parameter names during the call, so position does not matter"
+    ],
+    "ans": 3,
+    "exp": "Section 11.4 explains that with keyword arguments, specifying `param=value` during the call means position does not matter and name matters, hence they are also called named arguments."
+  },
+  {
+    "unit": 11,
+    "topic": "Function Arguments",
+    "q": "Which argument mechanism in Unit 11 uses the `*` symbol when the number of arguments passed at call time is unknown at definition time?",
+    "options": [
+      "Keyword arguments",
+      "Default arguments",
+      "Required arguments",
+      "Arbitrary arguments"
+    ],
+    "ans": 3,
+    "exp": "Section 11.4 (Arbitrary Arguments) states that when the number of arguments is unknown at definition time or varies across calls, arbitrary arguments declared with `*` are used."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "Based on Example 15 in Unit 11, what does calling `demo()` print and return?\n```python\ndef demo():\n    for i in range(1, 10):\n        if i == 5:\n            return i\n        print(i, end=' ')\n```",
+    "options": [
+      "Prints nothing and returns `9`",
+      "Prints `1 2 3 4 5 6 7 8 9` and returns `5`",
+      "Prints `1 2 3 4` and returns `5`",
+      "Prints `1 2 3 4 5` and returns `None`"
+    ],
+    "ans": 2,
+    "exp": "As explained in Section 11.5 (Example 15), the loop executes 4 times printing `1 2 3 4`; when `i` reaches `5`, `return i` breaks out of the function immediately, skipping `print(i)` and remaining iterations."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "According to Section 11.5, how is a single `return` statement able to send multiple values back to the caller?",
+    "options": [
+      "By returning a single object (such as a tuple or list) that contains multiple values",
+      "By converting the function into a binary file",
+      "By storing all values in `sys.argv`",
+      "By executing multiple sequential `return` statements one after another"
+    ],
+    "ans": 0,
+    "exp": "Section 11.5 clarifies that a `return` statement returns one object, and because an object in Python (like a list or tuple) can hold multiple values, multiple values can be returned together."
+  },
+  {
+    "unit": 11,
+    "topic": "Functions",
+    "q": "In a function body, what happens to statements placed directly after an unconditional `return` statement?",
+    "options": [
+      "They are never executed because `return` exits the function",
+      "They execute in the background after the caller prints the result",
+      "They trigger an automatic `IndentationError`",
+      "They execute only if the function has default arguments"
+    ],
+    "ans": 0,
+    "exp": "Section 11.5 explicitly states that statements following an executed `return` statement will never be executed."
+  },
+  {
+    "unit": 11,
+    "topic": "First-Class Functions",
+    "q": "Which of the following is a valid consequence of functions being first-class objects in Python (Section 11.6)?",
+    "options": [
+      "Functions can be assigned to variables, placed inside lists, passed as arguments, and nested inside other functions",
+      "Inner nested functions can be called directly from the global scope",
+      "Functions can only be called once per program run",
+      "Functions cannot be stored in any data structure"
+    ],
+    "ans": 0,
+    "exp": "Section 11.6 lists four features of functions as objects: assignment to variables, elements of data structures, arguments to other functions, and nested functions."
+  },
+  {
+    "unit": 11,
+    "topic": "First-Class Functions",
+    "q": "Similar to Example 18 in Unit 11 (functions stored in a list), what does `[f([4, 1, 7]) for f in [len, sum, max]]` evaluate to?",
+    "options": [
+      "`[12, 3, 1]`",
+      "`[4, 1, 7]`",
+      "`[3, 12, 7]`",
+      "Raises `TypeError`"
+    ],
+    "ans": 2,
+    "exp": "Storing built-in functions `[len, sum, max]` in a list and applying each to `[4, 1, 7]` produces `len([4,1,7])=3`, `sum([4,1,7])=12`, and `max([4,1,7])=7`, i.e. `[3, 12, 7]`."
+  },
+  {
+    "unit": 11,
+    "topic": "First-Class Functions",
+    "q": "According to Section 11.6, what security/design feature does a nested (inner) function provide?",
+    "options": [
+      "Automatic encryption of text files",
+      "Encapsulation, because the inner function accesses enclosing variables yet cannot be called directly outside the outer function",
+      "Bypassing the Global Interpreter Lock",
+      "Converting local variables into module-level globals"
+    ],
+    "ans": 1,
+    "exp": "Section 11.6 states that an inner function accesses variables of its enclosing scope and can never be called directly outside the outer function, providing encapsulation."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "In Section 11.7, `lambda` functions are compared to which C language feature, and what body restriction do they have?",
+    "options": [
+      "Pointers in C; they must return memory addresses",
+      "Structs in C; they cannot take any arguments",
+      "Macros in C; they are meant for short operations and can contain only one expression/statement in their body",
+      "Header files in C; they can contain unlimited loops"
+    ],
+    "ans": 2,
+    "exp": "Section 11.7 notes that lambda functions are suited for short operations (similar to macros in C) and can have only one statement/expression in their body."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "Which expression correctly computes the cube of every number in `nums = [1, 2, 3, 4]` using `lambda` and `map()` (Check Your Progress 3)?",
+    "options": [
+      "`map(nums, lambda x: x * 3)`",
+      "`list(map(lambda x: x ** 3, nums))`",
+      "`list(filter(lambda x: x ** 3, nums))`",
+      "`lambda(map(x ** 3, nums))`"
+    ],
+    "ans": 1,
+    "exp": "`map(function, iterable)` applies `lambda x: x ** 3` to each item of `nums`, and `list(...)` materializes `[1, 8, 27, 64]` (CYP-3 Ex 1)."
+  },
+  {
+    "unit": 11,
+    "topic": "Lambda, Map & Filter",
+    "q": "Based on Check Your Progress 3 (filtering vowels from a list of characters), what does `list(filter(lambda c: c in 'aeiou', ['a', 'b', 'e', 'x', 'i']))` evaluate to?",
+    "options": [
+      "`['b', 'x']`",
+      "`[]`",
+      "`['a', 'e', 'i']`",
+      "`[True, False, True, False, True]`"
+    ],
+    "ans": 2,
+    "exp": "`filter()` retains only the elements for which the predicate evaluates to `True`, returning `['a', 'e', 'i']` (CYP-3 Ex 3)."
+  },
+  {
+    "unit": 11,
+    "topic": "File Handling",
+    "q": "Why is file handling necessary according to Section 11.8, and what two types of files does Python support?",
+    "options": [
+      "Files execute faster than CPU registers; Python supports `.py` and `.pyc` files only",
+      "Main memory is volatile so data is not stored permanently; Python supports text files and binary files",
+      "Main memory is read-only; Python supports JSON and XML files only",
+      "CPython lacks variables; Python supports encrypted and compressed files only"
+    ],
+    "ans": 1,
+    "exp": "Section 11.8 explains that main memory is volatile, requiring files for permanent storage, and categorizes files supported by Python into binary files (0s/1s, e.g., images) and text files (character sequences with end-of-line markers)."
+  },
+  {
+    "unit": 11,
+    "topic": "File Open Modes",
+    "q": "When `open(\"notes.txt\")` is called without specifying a second argument, in which mode is the file opened by default?",
+    "options": [
+      "`'r'` (read text)",
+      "`'rb'` (read binary)",
+      "`'w'` (write text)",
+      "`'a'` (append text)"
+    ],
+    "ans": 0,
+    "exp": "Section 11.8 states that by default `open()` opens files in read text (`'r'`) mode."
+  },
+  {
+    "unit": 11,
+    "topic": "Writing Files",
+    "q": "On a file `f` opened in `'w'` mode, what does `f.write(\"Hello\")` do?",
+    "options": [
+      "Appends `\"Hello\"` to the end of any existing content without truncating",
+      "Reads the first 5 characters from the file",
+      "Writes `\"Hello\"` followed automatically by a newline and returns `None`",
+      "Writes `\"Hello\"` without adding a newline and returns `5` (number of characters written)"
+    ],
+    "ans": 3,
+    "exp": "`file.write(\"text\")` writes the exact string without automatically adding `\\n` and returns the count of characters written (`5`)."
+  },
+  {
+    "unit": 11,
+    "topic": "File Handling",
+    "q": "When specifying a Windows file path in a standard string literal for `open()`, why does Section 11.8.1 instruct doubling the backslash (`\\\\`)?",
+    "options": [
+      "To turn off the special escape-character meaning of `\\`",
+      "To automatically create missing parent folders",
+      "To double the buffer size for faster disk reads",
+      "Because single backslashes are treated as division operators inside strings"
+    ],
+    "ans": 0,
+    "exp": "Section 11.8.1 notes that a path separated by `\\` must be preceded by another `\\` to turn off the special escape feature of the backslash character."
+  },
+  {
+    "unit": 11,
+    "topic": "os & shutil",
+    "q": "Which function listed in Section 11.8 (Table 2.3) is used to retrieve status metadata (such as size, permissions, and timestamps) of a file?",
+    "options": [
+      "`os.listdir(filename)`",
+      "`shutil.copy(filename)`",
+      "`os.stat(filename)`",
+      "`file.tell()`"
+    ],
+    "ans": 2,
+    "exp": "Section 11.8's operations table documents `os.stat(filename)` as the method used to get/display status details of the given file."
+  },
+  {
+    "unit": 11,
+    "topic": "Reading Files",
+    "q": "To display the first `n` lines of an open text file `f` (Check Your Progress 4), assuming `f` has at least `n` lines, which loop works correctly?",
+    "options": [
+      "`for i in range(n): print(f.read(i))`",
+      "`for i in range(n): print(f.tell())`",
+      "`print(f.readlines(n))`",
+      "`for i in range(n): print(f.readline(), end='')`"
+    ],
+    "ans": 3,
+    "exp": "Calling `f.readline()` `n` times reads and prints one line per iteration, displaying the first `n` lines (CYP-4 Ex 2)."
+  },
+  {
+    "unit": 11,
+    "topic": "os & shutil",
+    "q": "What happens when `os.rmdir(\"folder\")` is called on a directory that still contains files (Section 11.8.4)?",
+    "options": [
+      "All files inside are deleted first and then the directory is removed",
+      "Nothing happens and `False` is returned",
+      "The files are moved to the parent directory automatically",
+      "An error (`OSError`) is raised because the directory to be removed must be empty"
+    ],
+    "ans": 3,
+    "exp": "Section 11.8.4 explicitly states that the directory passed to `os.rmdir()` must be empty; otherwise an error is shown."
+  },
+  {
+    "unit": 11,
+    "topic": "os & shutil",
+    "q": "In Example 25 (`shutil.copy('second.txt', 'third.txt')`), what is the effect if `'third.txt'` does not yet exist, and which function checks if `'third.txt'` is a regular file?",
+    "options": [
+      "`shutil.copy` appends to `'second.txt'`; `os.path.exists('third.txt')` returns `False`",
+      "`shutil.copy` creates `'third.txt'` with `'second.txt'`'s contents; `os.path.isfile('third.txt')` returns `True`",
+      "`shutil.copy` moves and deletes `'second.txt'`; `os.stat('third.txt')` returns `True`",
+      "`shutil.copy` raises `FileNotFoundError`; `os.path.isdir('third.txt')` checks it"
+    ],
+    "ans": 1,
+    "exp": "Section 11.8.3 and Table 2.3 show `shutil.copy(src, dst)` creates/copies `src` to `dst`, and `os.path.isfile('third.txt')` returns `True` when the file exists."
+  },
+  {
+    "unit": 12,
+    "topic": "Importing Modules",
+    "q": "When you create a Python file named `series.py` containing `factorial()` and `fibonacci()` functions (Example 1), what is the module's name when imported into another file?",
+    "options": [
+      "`series.py`",
+      "`series.factorial`",
+      "`__init__`",
+      "`series`"
+    ],
+    "ans": 3,
+    "exp": "Section 12.2 explains that a module is a `.py` file and the module name is the same as the file name without `.py` (`import series`)."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "Even though standard library modules like `math`, `os`, and `sys` come built into Python, what is required before using their functions in a program (Section 12.6)?",
+    "options": [
+      "They require downloading from PyPI with `pip`",
+      "They are automatically available as globals without any statement",
+      "They must be imported first using an `import` (or `from ... import`) statement",
+      "They must be compiled manually with `gcc`"
+    ],
+    "ans": 2,
+    "exp": "Section 12.6 emphasizes that before using any standard library module in your code, the module must be imported first."
+  },
+  {
+    "unit": 12,
+    "topic": "Importing Modules",
+    "q": "What happens when the following code from Section 12.2 is executed?\n```python\nfrom math import pi\nprint(math.pi)\n```",
+    "options": [
+      "Raises `ImportError`",
+      "Raises `NameError` because `math` itself was not bound in the namespace",
+      "Prints `pi`",
+      "Prints `3.141592653589793`"
+    ],
+    "ans": 1,
+    "exp": "Section 12.2 notes that with `from math import pi`, only `pi` is imported and accessed directly; using `math.pi` raises `NameError`."
+  },
+  {
+    "unit": 12,
+    "topic": "Module Search Path",
+    "q": "In Example 3 of Unit 12, why can `series.py` be imported in `demo.py` in the same folder, yet fail to import after restarting the Python shell in Python's default location?",
+    "options": [
+      "Custom modules must be named `__main__.py` to survive restarts",
+      "Modules can only be imported once per computer reboot",
+      "The restarted shell's current directory changed, and the folder containing `series.py` is not in `sys.path`",
+      "`.py` modules delete themselves when the shell closes"
+    ],
+    "ans": 2,
+    "exp": "Section 12.3 explains that restarting the shell changes the current working directory to Python's default location, so a custom module in another folder won't be found unless its path is added to the search path."
+  },
+  {
+    "unit": 12,
+    "topic": "Module Search Path",
+    "q": "Why does Unit 12 note that `sys.path.append(dir_path)` is not robust on its own for permanent module access?",
+    "options": [
+      "It adds the directory only for the current session and must be repeated in every new session (unlike updating `PYTHONPATH`)",
+      "It permanently deletes standard library paths from `sys.path`",
+      "It only works on Linux, not Windows",
+      "It prevents `__pycache__` from loading `.pyc` files"
+    ],
+    "ans": 0,
+    "exp": "Section 12.3 (Example 4) points out that `sys.path.append()` only adds the module path for the current session; for persistent availability across sessions, `PYTHONPATH` or an existing search path location is used."
+  },
+  {
+    "unit": 12,
+    "topic": "Module Vs Script",
+    "q": "What happens if you run `python demo.py` in the command prompt from a directory that does NOT contain `demo.py` (Section 12.4)?",
+    "options": [
+      "An error is shown stating that the file or directory does not exist",
+      "Python imports `demo` from `math` instead",
+      "Python creates an empty `demo.py` and runs it",
+      "Python searches every drive on the computer until it finds `demo.py`"
+    ],
+    "ans": 0,
+    "exp": "Section 12.4 warns that running `python script.py` must be executed in the directory where the script exists (or with its path); otherwise a no-such-file-or-directory error is shown."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "When is the `__init__.py` file inside a Python package automatically executed (Section 12.5)?",
+    "options": [
+      "Only when `del pack` is executed",
+      "Only when you run `python __init__.py` directly from the terminal",
+      "Automatically when the package (or a module within it) is imported in a script",
+      "Every time any function inside a module of the package is called"
+    ],
+    "ans": 2,
+    "exp": "Section 12.5 states that `__init__.py` makes the package importable and is automatically executed when the package is imported in a script to initialize variables/objects."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "Suppose package `pack` contains module `first.py` defining function `abc()`. Which import and function-call pair is valid according to Section 12.5?",
+    "options": [
+      "`import pack.first` followed by `pack.first.abc()`",
+      "`import pack.first` followed by `abc()`",
+      "`from pack import first` followed by `pack.first.abc()`",
+      "`from pack.first import abc` followed by `first.abc()`"
+    ],
+    "ans": 0,
+    "exp": "Section 12.5 shows the three valid pairs: `import pack.first` -> `pack.first.abc()`, `from pack import first` -> `first.abc()`, and `from pack.first import abc` -> `abc()`."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "Suppose package `pack/` contains `first.py` (with `abc()`), `second.py` (with `xyz()`), and `__init__.py` containing `__all__ = ['first']`. After running `from pack import *`, what happens when you call `first.abc()` and `second.xyz()`?",
+    "options": [
+      "`first.abc()` succeeds, while `second.xyz()` raises `NameError` because `second` is not in `__all__`",
+      "Both `first.abc()` and `second.xyz()` succeed",
+      "`second.xyz()` succeeds, while `first.abc()` raises `NameError`",
+      "Both raise `ImportError`"
+    ],
+    "ans": 0,
+    "exp": "Section 12.5 demonstrates that adding `__all__ = ['first']` to `__init__.py` exposes `first` for `from pack import *`, while `second` (omitted from `__all__`) remains inaccessible."
+  },
+  {
+    "unit": 12,
+    "topic": "Packages",
+    "q": "To organize `circle.py`, `square.py`, and `rectangle.py` as a Python package named `Area` (Check Your Progress 2 Ex 3), which four files must be placed inside the `Area` folder?",
+    "options": [
+      "`circle.py`, `square.py`, `rectangle.py`, and `__main__.pyc`",
+      "`circle.py`, `square.py`, `rectangle.py`, and `__init__.py`",
+      "`circle.py`, `square.py`, `rectangle.py`, and `setup.txt`",
+      "`circle.py`, `square.py`, `rectangle.py`, and `sys.py`"
+    ],
+    "ans": 1,
+    "exp": "Check Your Progress 2 Ex 3 solution instructs creating a folder named `Area` and placing the 4 files: `circle.py`, `square.py`, `rectangle.py`, and `__init__.py` inside it."
+  },
+  {
+    "unit": 12,
+    "topic": "Modules & Introspection",
+    "q": "What happens if you start a fresh Python shell and immediately call `dir(math)` without importing `math` first (Section 12.6)?",
+    "options": [
+      "Prints all modules installed on the system",
+      "Returns an empty list `[]`",
+      "Raises `NameError` because a module must be imported before passing it to `dir()`",
+      "Python automatically imports `math` and prints its attributes"
+    ],
+    "ans": 2,
+    "exp": "Section 12.6 explicitly notes under `dir()` that before using `dir(module)` to display a module's objects/functions, the module must first be imported."
+  },
+  {
+    "unit": 12,
+    "topic": "Modules & Introspection",
+    "q": "In `main.py`, after executing `import series` (where `series.py` is a module in the same directory), what does `print(series.__name__, __name__)` output?",
+    "options": [
+      "`__main__ series`",
+      "`series series`",
+      "`__main__ __main__`",
+      "`series __main__`"
+    ],
+    "ans": 3,
+    "exp": "Section 12.6 explains that for an imported module `series`, `series.__name__` is `'series'`, while in the directly executed script `__name__` is `'__main__'`."
+  },
+  {
+    "unit": 12,
+    "topic": "Modules & Introspection",
+    "q": "Suppose `series.py` starts on line 1 with `\"\"\"Series helper functions.\"\"\"` followed by `def fact(n): ...`. After `import series`, what does `series.__doc__` return?",
+    "options": [
+      "`'Series helper functions.'`",
+      "`'series.py'`",
+      "`['fact']`",
+      "`None`"
+    ],
+    "ans": 0,
+    "exp": "Section 12.6 states that the `__doc__` attribute displays the documentation string given at the beginning of the module file."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: os",
+    "q": "When `os.listdir()` is called with no location argument (Section 12.6), what does it return?",
+    "options": [
+      "A list of all directories in `sys.path`",
+      "A list of files and directories in the current working directory",
+      "Raises `TypeError` for missing required argument",
+      "Only the `.py` files in the root drive"
+    ],
+    "ans": 1,
+    "exp": "The `os` module table in Section 12.6 specifies that if location is not given to `os.listdir()`, the files and directories of the current working directory are returned."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: os",
+    "q": "According to the `os` module table in Section 12.6, which two restrictions apply to `os.rmdir(\"location\")`?",
+    "options": [
+      "The directory must contain an `__init__.py` file",
+      "The directory must be hidden and read-only",
+      "The current working directory cannot be removed, and the directory to be removed must be empty",
+      "It only works on Windows and removes non-empty folders recursively"
+    ],
+    "ans": 2,
+    "exp": "Section 12.6's `os` module table notes two rules for `os.rmdir()`: the current working directory cannot be removed, and the target directory must be empty."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: os",
+    "q": "Which `os` module function changes the current working directory of the running Python process to a specified path?",
+    "options": [
+      "`os.mkdir(path)`",
+      "`os.getcwd(path)`",
+      "`os.listdir(path)`",
+      "`os.chdir(path)`"
+    ],
+    "ans": 3,
+    "exp": "Section 12.6 documents `os.chdir(\"location\")` as changing the current working directory to the given location."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: sys",
+    "q": "Which `sys` module attribute returns a string representing the Python interpreter's version (Section 12.6)?",
+    "options": [
+      "`sys.version`",
+      "`sys.maxsize`",
+      "`sys.path`",
+      "`sys.argv`"
+    ],
+    "ans": 0,
+    "exp": "Section 12.6's `sys` module table lists `sys.version` as returning a string representing the Python version."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: sys",
+    "q": "According to Section 12.6, what is the purpose of `sys.exit` in the `sys` module?",
+    "options": [
+      "To return the largest integer supported by the platform",
+      "To exit from a Python program (such as when handling an exception)",
+      "To measure the size of an object in bytes",
+      "To clear all items from `__pycache__`"
+    ],
+    "ans": 1,
+    "exp": "Section 12.6's `sys` module table describes `sys.exit` as used to exit from a program (for example, in case of an exception)."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "What is the exact value and return type of `math.pow(2, 3)` in Python?",
+    "options": [
+      "`8` (`int`)",
+      "`6.0` (`float`)",
+      "`9` (`int`)",
+      "`8.0` (`float`)"
+    ],
+    "ans": 3,
+    "exp": "Unlike `2 ** 3` (which returns `int` `8`), `math.pow(x, y)` always returns a floating-point result (`8.0`)."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "Which constant in the `math` module represents Euler's number ($e \\approx 2.71828...$)?",
+    "options": [
+      "`math.euler`",
+      "`math.log`",
+      "`math.e`",
+      "`math.pi`"
+    ],
+    "ans": 2,
+    "exp": "Section 12.6's `math` module table defines `math.e` as returning the value of $e$, Euler's number."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "How does `math.log(100)` differ from `math.log10(100)` (Section 12.6)?",
+    "options": [
+      "`math.log(100)` returns the natural logarithm (base $e$, approx `4.605`), while `math.log10(100)` returns base-10 logarithm (`2.0`)",
+      "`math.log(100)` returns base-2 logarithm",
+      "`math.log(100)` returns base-10 log (`2.0`), while `math.log10(100)` returns natural log",
+      "Both return `2.0` identically"
+    ],
+    "ans": 0,
+    "exp": "Section 12.6 lists `math.log(x)` as returning the natural log (base $e$) of `x`, and `math.log10(x)` as returning the base-10 log of `x`."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: math",
+    "q": "What does `math.degrees(math.pi)` return in Python?",
+    "options": [
+      "`360.0`",
+      "`90.0`",
+      "`1.0`",
+      "`180.0`"
+    ],
+    "ans": 3,
+    "exp": "Section 12.6 describes converting an angle from radians to degrees: $\\pi$ radians equals `180.0` degrees."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: statistics",
+    "q": "Given `data = [10, 20, 30, 40, 100]`, what do `statistics.mean(data)` and `statistics.median(data)` return respectively?",
+    "options": [
+      "`30` and `40`",
+      "`40` and `35`",
+      "`50` and `30`",
+      "`40` and `30`"
+    ],
+    "ans": 3,
+    "exp": "The arithmetic mean is `(10+20+30+40+100)/5 = 40`, and the middle value (median) of the sorted 5-element list is `30`."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: statistics",
+    "q": "What does `statistics.mode([5, 8, 5, 9, 5, 8])` return?",
+    "options": [
+      "`9`",
+      "`5`",
+      "`6.67`",
+      "`8`"
+    ],
+    "ans": 1,
+    "exp": "Section 12.6 defines `statistics.mode(list)` as returning the value with the highest frequency; `5` appears 3 times."
+  },
+  {
+    "unit": 12,
+    "topic": "Standard Library: statistics",
+    "q": "Given `nums = [2, 4, 6]`, what do `statistics.variance(nums)` and `statistics.stdev(nums)` evaluate to?",
+    "options": [
+      "`8` and `2.83`",
+      "`4` and `2.0`",
+      "`0` and `0.0`",
+      "`2` and `4.0`"
+    ],
+    "ans": 1,
+    "exp": "For `[2, 4, 6]`, mean is `4`, sample variance is `((2-4)^2 + (4-4)^2 + (6-4)^2) / (3 - 1) = 8 / 2 = 4`, and sample standard deviation is `sqrt(4) = 2.0`."
+  }
+]

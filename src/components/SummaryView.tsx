@@ -142,28 +142,28 @@ export function SummaryView({
               </div>
             ) : (
               wrong.map(({ question, chosenIdx }, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-rose-200 bg-white p-4 text-sm shadow-xs dark:border-rose-900 dark:bg-slate-900"
-                >
-                  <div className="mb-1.5 font-semibold">
-                    <span className="mr-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                      [Unit {question.unit}]
-                    </span>
-                    <FormattedText text={question.q} />
+                  <div
+                    key={i}
+                    className="overflow-hidden rounded-2xl border border-rose-200 bg-white p-3.5 text-sm shadow-xs sm:p-4 dark:border-rose-900 dark:bg-slate-900"
+                  >
+                    <div className="mb-1.5 min-w-0 break-words font-semibold">
+                      <span className="mr-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                        [Unit {question.unit}]
+                      </span>
+                      <FormattedText text={question.q} />
+                    </div>
+                    <div className="min-w-0 break-words text-xs text-slate-600 dark:text-slate-300">
+                      Your choice: <strong>{OPTION_LABELS[chosenIdx]}</strong> (
+                      <FormattedText text={question.options[chosenIdx]} />) &bull; Correct:{" "}
+                      <strong className="text-emerald-600 dark:text-emerald-400">
+                        {OPTION_LABELS[question.ans]}
+                      </strong>{" "}
+                      (<FormattedText text={question.options[question.ans]} />)
+                    </div>
+                    <p className="mt-1.5 min-w-0 break-words text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                      <FormattedText text={question.exp} />
+                    </p>
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300">
-                    Your choice: <strong>{OPTION_LABELS[chosenIdx]}</strong> (
-                    <FormattedText text={question.options[chosenIdx]} />) &bull; Correct:{" "}
-                    <strong className="text-emerald-600 dark:text-emerald-400">
-                      {OPTION_LABELS[question.ans]}
-                    </strong>{" "}
-                    (<FormattedText text={question.options[question.ans]} />)
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    <FormattedText text={question.exp} />
-                  </p>
-                </div>
               ))
             )}
           </div>
